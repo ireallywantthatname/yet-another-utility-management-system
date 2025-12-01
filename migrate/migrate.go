@@ -1,0 +1,15 @@
+package main
+
+import (
+	"github.com/ireallywantthatname/utility/initializers"
+	"github.com/ireallywantthatname/utility/models"
+)
+
+func init() {
+	initializers.LoadEnvVariables()
+	initializers.ConnectToDb()
+}
+
+func main() {
+	initializers.DB.AutoMigrate(&models.UtilityType{})
+}

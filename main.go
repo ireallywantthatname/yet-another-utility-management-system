@@ -2,8 +2,8 @@ package main
 
 import (
 	"github.com/gin-gonic/gin"
+	"github.com/ireallywantthatname/utility/controllers"
 	"github.com/ireallywantthatname/utility/initializers"
-	"net/http"
 )
 
 func init() {
@@ -12,15 +12,12 @@ func init() {
 }
 
 func main() {
-	// Create a Gin router with default middleware (logger and recovery)
 	r := gin.Default()
 
-	// Define a simple GET endpoint
-	r.GET("/", func(c *gin.Context) {
-		// Return JSON response
-		c.JSON(http.StatusOK, gin.H{
-			"message": "pong",
-		})
-	})
+	r.POST("/utility_type", controllers.UtilityTypeCreate)
+	r.GET("/utility_type", controllers.UtilityTypeIndex)
+	r.GET("/utility_type/:id", controllers.UtilityTypeShow)
+	r.PUT("/utility_type/:id", controllers.UtilityTypeUpdate)
+	r.DELETE("/utility_type/:id", controllers.UtilityTypeDelete)
 	r.Run()
 }

@@ -20,6 +20,10 @@ func main() {
 	r.PUT("/utility_type/:id", controllers.UtilityTypeUpdate)
 	r.DELETE("/utility_type/:id", controllers.UtilityTypeDelete)
 
-	r.POST("/create_user", controllers.CreateUser)
+	r.POST("/user", controllers.UserCreate)
+	r.GET("/user", controllers.UserIndex)
+	r.PUT("/user/:id", controllers.UserUpdate)
+	r.DELETE("/user/:id", controllers.UserDelete)
+
 	r.Run()
 }

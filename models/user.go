@@ -8,6 +8,6 @@ type User struct {
 	PasswordHash string
 	FullName     string
 	Role         string
-	Email        string
+	Email        string `gorm:"unique"`
 	Status       string
 }

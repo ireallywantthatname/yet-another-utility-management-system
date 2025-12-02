@@ -44,7 +44,7 @@ func UtilityTypeShow(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, err.Error())
 		return
 	} else {
-		c.JSON(http.StatusBadRequest, result)
+		c.JSON(http.StatusOK, result)
 	}
 }
 
@@ -61,7 +61,7 @@ func UtilityTypeUpdate(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, err.Error())
 		return
 	} else {
-		c.JSON(http.StatusBadRequest, result)
+		c.JSON(http.StatusOK, result)
 	}
 }
 

@@ -22,6 +22,7 @@ func main() {
 
 	r.POST("/user", controllers.UserCreate)
 	r.GET("/user", controllers.UserIndex)
+	r.GET("/user/:id", controllers.UserShow)
 	r.PUT("/user/:id", controllers.UserUpdate)
 	r.DELETE("/user/:id", controllers.UserDelete)
 

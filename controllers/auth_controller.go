@@ -14,8 +14,8 @@ import (
 
 func SignIn(c *gin.Context) {
 	type Body struct {
-		Email        string `json:"email"`
-		PasswordHash string `json:"passwordhash"`
+		Email    string `json:"email"`
+		Password string `json:"password"`
 	}
 
 	var body Body
@@ -26,7 +26,7 @@ func SignIn(c *gin.Context) {
 
 	var user models.User
 	initializers.DB.Where("email = ?", body.Email).First(&user)
-	if err := bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(body.PasswordHash)); err != nil {
+	if err := bcrypt.CompareHashAndPassword([]byte(user.Password), []byte(body.Password)); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}

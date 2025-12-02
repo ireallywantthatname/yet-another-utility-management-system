@@ -17,8 +17,8 @@ func UserCreate(c *gin.Context) {
 		return
 	}
 
-	hash, err := bcrypt.GenerateFromPassword([]byte(user.PasswordHash), 10)
-	user.PasswordHash = string(hash)
+	hash, err := bcrypt.GenerateFromPassword([]byte(user.Password), 10)
+	user.Password = string(hash)
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
@@ -58,13 +58,13 @@ func UserShow(c *gin.Context) {
 }
 func UserUpdate(c *gin.Context) {
 	var user models.User
-	if err := c.BindJSON(&user); err != nil {
+	if err := c.ShouldBind(&user); err != nil {
 		c.JSON(http.StatusBadRequest, err.Error())
 		return
 	}
 	id := c.Params.ByName("id")
 	ctx := context.Background()
-	result, err := gorm.G[models.User](initializers.DB).Where("id = ?", id).Updates(ctx, models.User{Username: user.Username, PasswordHash: user.PasswordHash, FullName: user.FullName, Role: user.Role, Email: user.Email, Status: user.Status})
+	result, err := gorm.G[models.User](initializers.DB).Where("id = ?", id).Updates(ctx, models.User{Username: user.Username, Password: user.Password, FullName: user.FullName, Role: user.Role, Email: user.Email, Status: user.Status})
 	if err != nil {
 		c.JSON(http.StatusBadRequest, err.Error())
 		return
@@ -81,6 +81,6 @@ func UserDelete(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, err.Error())
 		return
 	} else {
-		c.JSON(http.StatusBadRequest, result)
+		c.JSON(http.StatusOK, result)
 	}
 }

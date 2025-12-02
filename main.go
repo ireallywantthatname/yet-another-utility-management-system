@@ -25,5 +25,8 @@ func main() {
 	r.PUT("/user/:id", controllers.UserUpdate)
 	r.DELETE("/user/:id", controllers.UserDelete)
 
+	r.POST("/signin", controllers.SignIn)
+	r.POST("/validate", controllers.ValidateUser)
+
 	r.Run()
 }

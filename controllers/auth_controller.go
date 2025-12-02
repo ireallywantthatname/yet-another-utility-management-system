@@ -1,34 +1,75 @@
 package controllers
 
 import (
-	"context"
+	"fmt"
 	"github.com/gin-gonic/gin"
+	"github.com/golang-jwt/jwt/v5"
 	"github.com/ireallywantthatname/utility/initializers"
 	"github.com/ireallywantthatname/utility/models"
 	"golang.org/x/crypto/bcrypt"
-	"gorm.io/gorm"
 	"net/http"
+	"os"
+	"time"
 )
 
-func CreateUser(c *gin.Context) {
-	var user models.User
-	if err := c.ShouldBind(&user); err != nil {
+func SignIn(c *gin.Context) {
+	type Body struct {
+		Email        string `json:"email"`
+		PasswordHash string `json:"passwordhash"`
+	}
+
+	var body Body
+	if err := c.ShouldBind(&body); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 
-	hash, err := bcrypt.GenerateFromPassword([]byte(user.PasswordHash), 10)
-	user.PasswordHash = string(hash)
+	var user models.User
+	initializers.DB.Where("email = ?", body.Email).First(&user)
+	if err := bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(body.PasswordHash)); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
+		"email": user.Email,
+		"role":  user.Role,
+		"iat":   time.Now().Unix(),
+		"exp":   time.Now().Add((time.Hour * 24 * 30)).Unix(),
+	})
+
+	tokenString, err := token.SignedString([]byte(os.Getenv("JWT_SECRET")))
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 
-	ctx := context.Background()
-	if err = gorm.G[models.User](initializers.DB).Create(ctx, &user); err != nil {
+	c.JSON(http.StatusOK, gin.H{"token": tokenString})
+}
+
+func ValidateUser(c *gin.Context) {
+
+	type Body struct {
+		Token string `json:"token"`
+	}
+	var body Body
+	if err := c.ShouldBind(&body); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"Success": "User created Successfully."})
-}
 
+	token, err := jwt.Parse(body.Token, func(token *jwt.Token) (any, error) {
+		return []byte(os.Getenv("JWT_SECRET")), nil
+	}, jwt.WithValidMethods([]string{jwt.SigningMethodHS256.Alg()}))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	if claims, ok := token.Claims.(jwt.MapClaims); ok {
+		fmt.Println(claims["email"], claims["role"])
+	} else {
+		fmt.Println(err)
+	}
+
+}

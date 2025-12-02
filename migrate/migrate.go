@@ -12,4 +12,5 @@ func init() {
 
 func main() {
 	initializers.DB.AutoMigrate(&models.UtilityType{})
+	initializers.DB.AutoMigrate(&models.User{})
 }

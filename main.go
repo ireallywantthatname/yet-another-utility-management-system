@@ -19,5 +19,7 @@ func main() {
 	r.GET("/utility_type/:id", controllers.UtilityTypeShow)
 	r.PUT("/utility_type/:id", controllers.UtilityTypeUpdate)
 	r.DELETE("/utility_type/:id", controllers.UtilityTypeDelete)
+
+	r.POST("/create_user", controllers.CreateUser)
 	r.Run()
 }

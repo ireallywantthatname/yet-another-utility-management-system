@@ -26,6 +26,12 @@ func main() {
 	r.PUT("/user/:id", controllers.UserUpdate)
 	r.DELETE("/user/:id", controllers.UserDelete)
 
+	r.POST("/customer", controllers.CustomerCreate)
+	r.GET("/customer", controllers.CustomerIndex)
+	r.GET("/customer/:id", controllers.CustomerShow)
+	r.PUT("/customer/:id", controllers.CustomerUpdate)
+	r.DELETE("/customer/:id", controllers.CustomerDelete)
+
 	r.POST("/signin", controllers.SignIn)
 	r.POST("/validate", controllers.ValidateUser)
 

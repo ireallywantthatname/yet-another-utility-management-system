@@ -18,4 +18,5 @@ type ServiceConnection struct {
 	EndDate          time.Time `json:"end_date"`
 	UtilityTypeID    uint      `gorm:"not null" json:"utility_type_id"`
 	CustomerID       uint      `gorm:"not null" json:"customer_id"`
+	Meter            []Meter   `json:"meter,omitempty"`
 }

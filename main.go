@@ -56,6 +56,12 @@ func main() {
 	r.PUT("/tariff_slab/:id", controllers.TariffSlabUpdate)
 	r.DELETE("/tariff_slab/:id", controllers.TariffSlabDelete)
 
+	r.POST("/subsidy", controllers.SubsidyCreate)
+	r.GET("/subsidy", controllers.SubsidyIndex)
+	r.GET("/subsidy/:id", controllers.SubsidyShow)
+	r.PUT("/subsidy/:id", controllers.SubsidyUpdate)
+	r.DELETE("/subsidy/:id", controllers.SubsidyDelete)
+
 	r.POST("/signin", controllers.SignIn)
 	r.POST("/validate", controllers.ValidateUser)
 

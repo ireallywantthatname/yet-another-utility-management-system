@@ -11,4 +11,5 @@ type UtilityType struct {
 	ServiceConnection []ServiceConnection `json:"service_connection,omitempty"`
 	TariffPlan        []TariffPlan        `json:"tariff_plan,omitempty"`
 	TariffSlab        []TariffSlab        `json:"tariff_slab,omitempty"`
+	Subsidy           []Subsidy           `json:"subsidy,omitempty"`
 }

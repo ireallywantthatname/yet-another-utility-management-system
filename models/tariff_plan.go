@@ -15,4 +15,5 @@ type TariffPlan struct {
 	Status             Status       `gorm:"not null" json:"status"`
 	FixedMonthlyCharge uint16       `gorm:"not null" json:"fixed_monthly_charge"`
 	UtilityTypeId      uint         `gorm:"not null" json:"utility_type_id"`
+	CustomerTariff   []CustomerTariff `json:"customer_tariff,omitempty"`
 }

@@ -80,6 +80,12 @@ func main() {
 	r.PUT("/bill/:id", controllers.BillUpdate)
 	r.DELETE("/bill/:id", controllers.BillDelete)
 
+	r.POST("/bill_item", controllers.BillItemCreate)
+	r.GET("/bill_item", controllers.BillItemIndex)
+	r.GET("/bill_item/:id", controllers.BillItemShow)
+	r.PUT("/bill_item/:id", controllers.BillItemUpdate)
+	r.DELETE("/bill_item/:id", controllers.BillItemDelete)
+
 	r.POST("/signin", controllers.SignIn)
 	r.POST("/validate", controllers.ValidateUser)
 

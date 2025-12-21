@@ -16,4 +16,5 @@ func main() {
 	initializers.DB.AutoMigrate(&models.Customer{})
 	initializers.DB.AutoMigrate(&models.ServiceConnection{})
 	initializers.DB.AutoMigrate(&models.Meter{})
+	initializers.DB.AutoMigrate(&models.TariffPlan{})
 }

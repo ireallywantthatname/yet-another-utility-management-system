@@ -9,4 +9,5 @@ type UtilityType struct {
 	UnitOfMeasure     string              `gorm:"not null" json:"unit_of_measure"`
 	Description       string              `json:"description"`
 	ServiceConnection []ServiceConnection `json:"service_connection,omitempty"`
+	TariffPlan        []TariffPlan        `json:"tariff_plan,omitempty"`
 }

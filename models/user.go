@@ -68,13 +68,10 @@ func (s Status) Value() (driver.Value, error) {
 
 type User struct {
 	gorm.Model
-	Username     string         `gorm:"not null; unique" json:"username"`
-	Password     string         `gorm:"not null" json:"password,omitempty"`
-	FullName     string         `json:"full_name"`
-	Role         Role           `json:"role"`
-	Email        string         `gorm:"not null; unique" json:"email"`
-	Status       Status         `gorm:"not null" json:"status"`
-	MeterReading []MeterReading `json:"meter_reading,omitempty"`
-	Bill         []Bill         `json:"bill,omitempty"`
-	Payment      []Payment      `json:"payment,omitempty"`
+	Username string `gorm:"not null; unique" json:"username"`
+	Password string `gorm:"not null" json:"password,omitempty"`
+	FullName string `json:"full_name"`
+	Role     Role   `json:"role"`
+	Email    string `gorm:"not null; unique" json:"email"`
+	Status   Status `gorm:"not null" json:"status"`
 }

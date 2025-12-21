@@ -21,4 +21,5 @@ func main() {
 	initializers.DB.AutoMigrate(&models.Subsidy{})
 	initializers.DB.AutoMigrate(&models.CustomerTariff{})
 	initializers.DB.AutoMigrate(&models.MeterReading{})
+	initializers.DB.AutoMigrate(&models.Bill{})
 }

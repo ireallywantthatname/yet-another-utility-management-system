@@ -20,4 +20,5 @@ type ServiceConnection struct {
 	CustomerID       uint             `gorm:"not null" json:"customer_id"`
 	Meter            []Meter          `json:"meter,omitempty"`
 	CustomerTariff   []CustomerTariff `json:"customer_tariff,omitempty"`
+	Bill             []Bill           `json:"bill,omitempty"`
 }

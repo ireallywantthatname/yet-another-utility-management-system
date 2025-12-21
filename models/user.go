@@ -75,4 +75,5 @@ type User struct {
 	Email        string         `gorm:"not null; unique" json:"email"`
 	Status       Status         `gorm:"not null" json:"status"`
 	MeterReading []MeterReading `json:"meter_reading,omitempty"`
+	Bill         []Bill         `json:"bill,omitempty"`
 }

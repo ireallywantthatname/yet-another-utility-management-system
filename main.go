@@ -1,6 +1,7 @@
 package main
 
 import (
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 	"github.com/ireallywantthatname/utility/controllers"
 	"github.com/ireallywantthatname/utility/initializers"
@@ -13,6 +14,13 @@ func init() {
 
 func main() {
 	r := gin.Default()
+
+	config := cors.DefaultConfig()
+	config.AllowOrigins = []string{"http://localhost:3000"}
+	config.AllowMethods = []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"}
+	config.AllowHeaders = []string{"Content-Type", "Authorization"}
+	config.AllowCredentials = true
+	r.Use(cors.New(config))
 
 	r.POST("/utility_type", controllers.UtilityTypeCreate)
 	r.GET("/utility_type", controllers.UtilityTypeIndex)

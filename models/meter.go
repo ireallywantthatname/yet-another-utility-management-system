@@ -38,9 +38,10 @@ func (m MeterType) Value() (driver.Value, error) {
 
 type Meter struct {
 	gorm.Model
-	MeterNumber         string    `gorm:"unique; not null" json:"meter_number"`
-	MeterType           MeterType `gorm:"not null" json:"meter_type"`
-	InstallationDate    time.Time `gorm:"not null" json:"installation_date"`
-	Status              Status    `gorm:"not null" json:"status"`
-	ServiceConnectionID uint      `gorm:"not null" json:"service_connection_id"`
+	MeterNumber         string         `gorm:"unique; not null" json:"meter_number"`
+	MeterType           MeterType      `gorm:"not null" json:"meter_type"`
+	InstallationDate    time.Time      `gorm:"not null" json:"installation_date"`
+	Status              Status         `gorm:"not null" json:"status"`
+	ServiceConnectionID uint           `gorm:"not null" json:"service_connection_id"`
+	MeterReading        []MeterReading `json:"meter_reading,omitempty"`
 }

@@ -68,6 +68,12 @@ func main() {
 	r.PUT("/customer_tariff/:id", controllers.CustomerTariffUpdate)
 	r.DELETE("/customer_tariff/:id", controllers.CustomerTariffDelete)
 
+	r.POST("/meter_reading", controllers.MeterReadingCreate)
+	r.GET("/meter_reading", controllers.MeterReadingIndex)
+	r.GET("/meter_reading/:id", controllers.MeterReadingShow)
+	r.PUT("/meter_reading/:id", controllers.MeterReadingUpdate)
+	r.DELETE("/meter_reading/:id", controllers.MeterReadingDelete)
+
 	r.POST("/signin", controllers.SignIn)
 	r.POST("/validate", controllers.ValidateUser)
 

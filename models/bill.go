@@ -23,4 +23,5 @@ type Bill struct {
 	ServiceConnectionId uint       `gorm:"not null" json:"service_connection_id"`
 	GeneratedBy         uint       `gorm:"not null" json:"generated_by"`
 	BillItem            []BillItem `json:"bill_item,omitempty"`
+	Payment             []Payment  `json:"payment,omitempty"`
 }

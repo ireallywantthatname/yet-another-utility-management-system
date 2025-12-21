@@ -23,4 +23,5 @@ func main() {
 	initializers.DB.AutoMigrate(&models.MeterReading{})
 	initializers.DB.AutoMigrate(&models.Bill{})
 	initializers.DB.AutoMigrate(&models.BillItem{})
+	initializers.DB.AutoMigrate(&models.Payment{})
 }

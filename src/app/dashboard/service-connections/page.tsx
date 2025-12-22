@@ -1,0 +1,114 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Plus, Trash2 } from "lucide-react";
+import api from "@/lib/api";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { ServiceConnection } from "@/types";
+import { ConfirmDialog } from "@/components/confirm-dialog";
+import { columns } from "./columns";
+import { DataTable } from "./data-table";
+
+export default function ServiceConnectionsPage() {
+    const [serviceConnections, setServiceConnections] = useState<ServiceConnection[]>([]);
+    const [confirmOpen, setConfirmOpen] = useState(false);
+    const [itemToDelete, setItemToDelete] = useState<number | null>(null);
+
+    const getAllServiceConnections = () => {
+        api
+            .get("/service_connection", {
+                withCredentials: true,
+            })
+            .then((res) => {
+                setServiceConnections(res.data);
+            })
+            .catch((err) => {
+                console.error("Error fetching service connections:", err);
+            });
+    };
+
+    const handleDeleteClick = (id: number) => {
+        setItemToDelete(id);
+        setConfirmOpen(true);
+    };
+
+    const handleConfirmDelete = () => {
+        if (itemToDelete) {
+            api
+                .delete(`/service_connection/${itemToDelete}`, { withCredentials: true })
+                .then(() => {
+                    setServiceConnections(serviceConnections.filter((item) => item.ID !== itemToDelete));
+                })
+                .catch((err) => {
+                    console.error("Error deleting service connection:", err);
+                });
+        }
+        setConfirmOpen(false);
+        setItemToDelete(null);
+    };
+
+    const handleCancelDelete = () => {
+        setConfirmOpen(false);
+        setItemToDelete(null);
+    };
+
+    useEffect(() => {
+        getAllServiceConnections();
+    }, []);
+
+    return (
+        <div className="w-full">
+            <div className="flex items-center justify-between">
+                <h1 className="text-xl font-bold">Service Connection Management</h1>
+                <Link href="/dashboard/service-connections/add">
+                    <Button className="flex items-center gap-1">
+                        <Plus className="h-4 w-4" />
+                        Add Connection
+                    </Button>
+                </Link>
+            </div>
+
+            <div className="mt-8">
+                {/* desktop table */}
+                <div className="hidden md:block">
+                    <DataTable columns={columns} data={serviceConnections} onDelete={handleDeleteClick} />
+                </div>
+
+                {/* mobile cards */}
+                <div className="flex flex-col gap-2 md:hidden">
+                    {serviceConnections.map((item) => (
+                        <Card key={item.ID}>
+                            <CardContent className="flex items-center justify-between p-5">
+                                <div className="text-sm">
+                                    <h2 className="font-bold">{item.connection_number}</h2>
+                                    <span className="text-xs">
+                                        {item.city}{" "}
+                                        <span className="text-blue-500">{item.status}</span>
+                                    </span>
+                                </div>
+                                <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    className="text-red-400 hover:text-red-500"
+                                    onClick={() => handleDeleteClick(item.ID!)}
+                                >
+                                    <Trash2 className="h-5 w-5" />
+                                </Button>
+                            </CardContent>
+                        </Card>
+                    ))}
+                </div>
+            </div>
+
+            <ConfirmDialog
+                open={confirmOpen}
+                onConfirm={handleConfirmDelete}
+                onCancel={handleCancelDelete}
+                title="Delete Service Connection"
+                message="You want to delete this service connection?"
+            />
+        </div>
+    );
+}

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Plus, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import api from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -25,7 +26,7 @@ export default function UtilityTypesPage() {
                 setUtilityTypes(res.data);
             })
             .catch((err) => {
-                console.error("Error fetching utility types:", err);
+                toast.error("Error fetching utility types");
             });
     };
 
@@ -42,7 +43,7 @@ export default function UtilityTypesPage() {
                     setUtilityTypes(utilityTypes.filter((item) => item.ID !== itemToDelete));
                 })
                 .catch((err) => {
-                    console.error("Error deleting utility type:", err);
+                    toast.error("Error deleting utility type");
                 });
         }
         setConfirmOpen(false);

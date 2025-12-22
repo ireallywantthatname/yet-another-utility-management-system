@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Plus, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import api from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -25,7 +26,7 @@ export default function CustomersPage() {
                 setCustomers(res.data);
             })
             .catch((err) => {
-                console.error("Error fetching customers:", err);
+                toast.error("Error fetching customers");
             });
     };
 
@@ -42,7 +43,7 @@ export default function CustomersPage() {
                     setCustomers(customers.filter((item) => item.ID !== itemToDelete));
                 })
                 .catch((err) => {
-                    console.error("Error deleting customer:", err);
+                    toast.error("Error deleting customer");
                 });
         }
         setConfirmOpen(false);

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Plus, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import api from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -25,7 +26,7 @@ export default function MetersPage() {
                 setMeters(res.data);
             })
             .catch((err) => {
-                console.error("Error fetching meters:", err);
+                toast.error("Error fetching meters");
             });
     };
 
@@ -42,7 +43,7 @@ export default function MetersPage() {
                     setMeters(meters.filter((item) => item.ID !== itemToDelete));
                 })
                 .catch((err) => {
-                    console.error("Error deleting meter:", err);
+                    toast.error("Error deleting meter");
                 });
         }
         setConfirmOpen(false);

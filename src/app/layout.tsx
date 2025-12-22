@@ -8,7 +8,7 @@ const lato = IBM_Plex_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Yet another utility management system",
+  title: "Utility management system",
   description: "",
 };
 

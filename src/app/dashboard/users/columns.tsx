@@ -88,7 +88,7 @@ export const columns: ColumnDef<User>[] = [
         cell: ({ row, table }) => {
             const user = row.original;
             const meta = table.options.meta as {
-                onDelete?: (userId: string) => void;
+                onDelete?: (userId: number) => void;
             };
 
             return (
@@ -114,7 +114,7 @@ export const columns: ColumnDef<User>[] = [
                         </DropdownMenuItem>
                         <DropdownMenuItem
                             className="text-red-600"
-                            onClick={() => meta?.onDelete?.(String(user.ID))}
+                            onClick={() => user.ID !== undefined && meta?.onDelete?.(user.ID)}
                         >
                             Delete user
                         </DropdownMenuItem>

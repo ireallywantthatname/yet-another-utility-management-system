@@ -15,7 +15,7 @@ import { DataTable } from "./data-table";
 export default function UsersPage() {
   const [users, setUsers] = useState<User[]>([]);
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const [userToDelete, setUserToDelete] = useState<string | null>(null);
+  const [userToDelete, setUserToDelete] = useState<number | null>(null);
 
   const getAllUsers = () => {
     api
@@ -30,7 +30,7 @@ export default function UsersPage() {
       });
   };
 
-  const handleDeleteClick = (userId: string) => {
+  const handleDeleteClick = (userId: number) => {
     setUserToDelete(userId);
     setConfirmOpen(true);
   };

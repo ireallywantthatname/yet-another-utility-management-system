@@ -14,7 +14,6 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { TariffSlab } from "@/types";
-import Link from "next/link";
 
 export const columns: ColumnDef<TariffSlab>[] = [
     {
@@ -76,6 +75,7 @@ export const columns: ColumnDef<TariffSlab>[] = [
             const item = row.original;
             const meta = table.options.meta as {
                 onDelete?: (id: number) => void;
+                onEdit?: (item: TariffSlab) => void;
             };
 
             return (
@@ -94,10 +94,8 @@ export const columns: ColumnDef<TariffSlab>[] = [
                             Copy ID
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem asChild>
-                            <Link href={`/dashboard/tariff-slabs/edit?id=${item.ID}`}>
-                                Edit
-                            </Link>
+                        <DropdownMenuItem onClick={() => meta?.onEdit?.(item)}>
+                            Edit
                         </DropdownMenuItem>
                         <DropdownMenuItem
                             className="text-red-600"

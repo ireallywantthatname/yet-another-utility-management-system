@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2, Pencil } from "lucide-react";
 import { toast } from "sonner";
 import api from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { UtilityType } from "@/types";
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { EditUtilityTypeDialog } from "@/components/edit-dialogs";
 import { columns } from "./columns";
 import { DataTable } from "./data-table";
 
@@ -16,6 +17,8 @@ export default function UtilityTypesPage() {
     const [utilityTypes, setUtilityTypes] = useState<UtilityType[]>([]);
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [itemToDelete, setItemToDelete] = useState<number | null>(null);
+    const [editDialogOpen, setEditDialogOpen] = useState(false);
+    const [itemToEdit, setItemToEdit] = useState<UtilityType | null>(null);
 
     const getAllUtilityTypes = () => {
         api
@@ -33,6 +36,11 @@ export default function UtilityTypesPage() {
     const handleDeleteClick = (id: number) => {
         setItemToDelete(id);
         setConfirmOpen(true);
+    };
+
+    const handleEditClick = (item: UtilityType) => {
+        setItemToEdit(item);
+        setEditDialogOpen(true);
     };
 
     const handleConfirmDelete = () => {
@@ -74,7 +82,7 @@ export default function UtilityTypesPage() {
             <div className="mt-8">
                 {/* desktop table */}
                 <div className="hidden md:block">
-                    <DataTable columns={columns} data={utilityTypes} onDelete={handleDeleteClick} />
+                    <DataTable columns={columns} data={utilityTypes} onDelete={handleDeleteClick} onEdit={handleEditClick} />
                 </div>
 
                 {/* mobile cards */}
@@ -89,14 +97,23 @@ export default function UtilityTypesPage() {
                                         <span className="text-blue-500">{item.unit_of_measure}</span>
                                     </span>
                                 </div>
-                                <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    className="text-red-400 hover:text-red-500"
-                                    onClick={() => handleDeleteClick(item.ID!)}
-                                >
-                                    <Trash2 className="h-5 w-5" />
-                                </Button>
+                                <div className="flex gap-1">
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        onClick={() => handleEditClick(item)}
+                                    >
+                                        <Pencil className="h-4 w-4" />
+                                    </Button>
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        className="text-red-400 hover:text-red-500"
+                                        onClick={() => handleDeleteClick(item.ID!)}
+                                    >
+                                        <Trash2 className="h-5 w-5" />
+                                    </Button>
+                                </div>
                             </CardContent>
                         </Card>
                     ))}
@@ -109,6 +126,13 @@ export default function UtilityTypesPage() {
                 onCancel={handleCancelDelete}
                 title="Delete Utility Type"
                 message="You want to delete this utility type?"
+            />
+
+            <EditUtilityTypeDialog
+                open={editDialogOpen}
+                onOpenChange={setEditDialogOpen}
+                item={itemToEdit}
+                onSuccess={getAllUtilityTypes}
             />
         </div>
     );

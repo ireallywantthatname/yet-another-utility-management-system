@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2, Pencil } from "lucide-react";
 import { toast } from "sonner";
 import api from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ServiceConnection } from "@/types";
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { EditServiceConnectionDialog } from "@/components/edit-dialogs";
 import { columns } from "./columns";
 import { DataTable } from "./data-table";
 
@@ -16,6 +17,8 @@ export default function ServiceConnectionsPage() {
     const [serviceConnections, setServiceConnections] = useState<ServiceConnection[]>([]);
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [itemToDelete, setItemToDelete] = useState<number | null>(null);
+    const [editDialogOpen, setEditDialogOpen] = useState(false);
+    const [itemToEdit, setItemToEdit] = useState<ServiceConnection | null>(null);
 
     const getAllServiceConnections = () => {
         api
@@ -33,6 +36,11 @@ export default function ServiceConnectionsPage() {
     const handleDeleteClick = (id: number) => {
         setItemToDelete(id);
         setConfirmOpen(true);
+    };
+
+    const handleEditClick = (item: ServiceConnection) => {
+        setItemToEdit(item);
+        setEditDialogOpen(true);
     };
 
     const handleConfirmDelete = () => {
@@ -74,7 +82,7 @@ export default function ServiceConnectionsPage() {
             <div className="mt-8">
                 {/* desktop table */}
                 <div className="hidden md:block">
-                    <DataTable columns={columns} data={serviceConnections} onDelete={handleDeleteClick} />
+                    <DataTable columns={columns} data={serviceConnections} onDelete={handleDeleteClick} onEdit={handleEditClick} />
                 </div>
 
                 {/* mobile cards */}
@@ -89,14 +97,24 @@ export default function ServiceConnectionsPage() {
                                         <span className="text-blue-500">{item.status}</span>
                                     </span>
                                 </div>
-                                <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    className="text-red-400 hover:text-red-500"
-                                    onClick={() => handleDeleteClick(item.ID!)}
-                                >
-                                    <Trash2 className="h-5 w-5" />
-                                </Button>
+                                <div className="flex gap-1">
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        className="text-blue-400 hover:text-blue-500"
+                                        onClick={() => handleEditClick(item)}
+                                    >
+                                        <Pencil className="h-5 w-5" />
+                                    </Button>
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        className="text-red-400 hover:text-red-500"
+                                        onClick={() => handleDeleteClick(item.ID!)}
+                                    >
+                                        <Trash2 className="h-5 w-5" />
+                                    </Button>
+                                </div>
                             </CardContent>
                         </Card>
                     ))}
@@ -109,6 +127,13 @@ export default function ServiceConnectionsPage() {
                 onCancel={handleCancelDelete}
                 title="Delete Service Connection"
                 message="You want to delete this service connection?"
+            />
+
+            <EditServiceConnectionDialog
+                open={editDialogOpen}
+                onOpenChange={setEditDialogOpen}
+                item={itemToEdit}
+                onSuccess={getAllServiceConnections}
             />
         </div>
     );

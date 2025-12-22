@@ -36,12 +36,14 @@ interface DataTableProps<TData, TValue> {
     columns: ColumnDef<TData, TValue>[];
     data: TData[];
     onDelete?: (id: number) => void;
+    onEdit?: (item: TData) => void;
 }
 
 export function DataTable<TData, TValue>({
     columns,
     data,
     onDelete,
+    onEdit,
 }: DataTableProps<TData, TValue>) {
     const [sorting, setSorting] = React.useState<SortingState>([]);
     const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
@@ -70,6 +72,7 @@ export function DataTable<TData, TValue>({
         },
         meta: {
             onDelete,
+            onEdit,
         },
     });
 

@@ -89,6 +89,7 @@ export const columns: ColumnDef<User>[] = [
             const user = row.original;
             const meta = table.options.meta as {
                 onDelete?: (userId: number) => void;
+                onEdit?: (item: User) => void;
             };
 
             return (
@@ -111,6 +112,9 @@ export const columns: ColumnDef<User>[] = [
                             onClick={() => navigator.clipboard.writeText(user.email)}
                         >
                             Copy email
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => meta?.onEdit?.(user)}>
+                            Edit user
                         </DropdownMenuItem>
                         <DropdownMenuItem
                             className="text-red-600"

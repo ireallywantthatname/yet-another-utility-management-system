@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2, Pencil } from "lucide-react";
 import { toast } from "sonner";
 import api from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { TariffSlab } from "@/types";
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { EditTariffSlabDialog } from "@/components/edit-dialogs";
 import { columns } from "./columns";
 import { DataTable } from "./data-table";
 
@@ -16,6 +17,8 @@ export default function TariffSlabsPage() {
     const [tariffSlabs, setTariffSlabs] = useState<TariffSlab[]>([]);
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [itemToDelete, setItemToDelete] = useState<number | null>(null);
+    const [editDialogOpen, setEditDialogOpen] = useState(false);
+    const [itemToEdit, setItemToEdit] = useState<TariffSlab | null>(null);
 
     const getAllTariffSlabs = () => {
         api
@@ -33,6 +36,11 @@ export default function TariffSlabsPage() {
     const handleDeleteClick = (id: number) => {
         setItemToDelete(id);
         setConfirmOpen(true);
+    };
+
+    const handleEditClick = (item: TariffSlab) => {
+        setItemToEdit(item);
+        setEditDialogOpen(true);
     };
 
     const handleConfirmDelete = () => {
@@ -74,7 +82,7 @@ export default function TariffSlabsPage() {
             <div className="mt-8">
                 {/* desktop table */}
                 <div className="hidden md:block">
-                    <DataTable columns={columns} data={tariffSlabs} onDelete={handleDeleteClick} />
+                    <DataTable columns={columns} data={tariffSlabs} onDelete={handleDeleteClick} onEdit={handleEditClick} />
                 </div>
 
                 {/* mobile cards */}
@@ -88,14 +96,24 @@ export default function TariffSlabsPage() {
                                         {item.rate_per_unit} {item.currency}
                                     </span>
                                 </div>
-                                <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    className="text-red-400 hover:text-red-500"
-                                    onClick={() => handleDeleteClick(item.ID!)}
-                                >
-                                    <Trash2 className="h-5 w-5" />
-                                </Button>
+                                <div className="flex gap-1">
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        className="text-blue-400 hover:text-blue-500"
+                                        onClick={() => handleEditClick(item)}
+                                    >
+                                        <Pencil className="h-5 w-5" />
+                                    </Button>
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        className="text-red-400 hover:text-red-500"
+                                        onClick={() => handleDeleteClick(item.ID!)}
+                                    >
+                                        <Trash2 className="h-5 w-5" />
+                                    </Button>
+                                </div>
                             </CardContent>
                         </Card>
                     ))}
@@ -108,6 +126,13 @@ export default function TariffSlabsPage() {
                 onCancel={handleCancelDelete}
                 title="Delete Tariff Slab"
                 message="You want to delete this tariff slab?"
+            />
+
+            <EditTariffSlabDialog
+                open={editDialogOpen}
+                onOpenChange={setEditDialogOpen}
+                item={itemToEdit}
+                onSuccess={getAllTariffSlabs}
             />
         </div>
     );

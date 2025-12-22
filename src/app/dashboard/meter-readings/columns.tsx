@@ -14,7 +14,6 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { MeterReading } from "@/types";
-import Link from "next/link";
 
 export const columns: ColumnDef<MeterReading>[] = [
     {
@@ -89,6 +88,7 @@ export const columns: ColumnDef<MeterReading>[] = [
             const item = row.original;
             const meta = table.options.meta as {
                 onDelete?: (id: number) => void;
+                onEdit?: (item: MeterReading) => void;
             };
 
             return (
@@ -107,10 +107,8 @@ export const columns: ColumnDef<MeterReading>[] = [
                             Copy ID
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem asChild>
-                            <Link href={`/dashboard/meter-readings/edit?id=${item.ID}`}>
-                                Edit
-                            </Link>
+                        <DropdownMenuItem onClick={() => meta?.onEdit?.(item)}>
+                            Edit
                         </DropdownMenuItem>
                         <DropdownMenuItem
                             className="text-red-600"

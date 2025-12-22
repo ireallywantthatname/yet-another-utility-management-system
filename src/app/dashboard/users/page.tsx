@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2, Pencil } from "lucide-react";
 import { toast } from "sonner";
 import api from "@/lib/api";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { User } from "@/types";
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { EditUserDialog } from "@/components/edit-dialogs";
 import { columns } from "./columns";
 import { DataTable } from "./data-table";
 
@@ -17,6 +18,8 @@ export default function UsersPage() {
   const [users, setUsers] = useState<User[]>([]);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [userToDelete, setUserToDelete] = useState<number | null>(null);
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [userToEdit, setUserToEdit] = useState<User | null>(null);
 
   const getAllUsers = () => {
     api
@@ -34,6 +37,11 @@ export default function UsersPage() {
   const handleDeleteClick = (userId: number) => {
     setUserToDelete(userId);
     setConfirmOpen(true);
+  };
+
+  const handleEditClick = (user: User) => {
+    setUserToEdit(user);
+    setEditDialogOpen(true);
   };
 
   const handleConfirmDelete = () => {
@@ -75,7 +83,7 @@ export default function UsersPage() {
       <div className="mt-8">
         {/* desktop table */}
         <div className="hidden md:block">
-          <DataTable columns={columns} data={users} onDelete={handleDeleteClick} />
+          <DataTable columns={columns} data={users} onDelete={handleDeleteClick} onEdit={handleEditClick} />
         </div>
 
         {/* mobile cards */}
@@ -98,14 +106,24 @@ export default function UsersPage() {
                     </span>
                   </div>
                 </div>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="text-red-400 hover:text-red-500"
-                  onClick={() => handleDeleteClick(user.ID!)}
-                >
-                  <Trash2 className="h-5 w-5" />
-                </Button>
+                <div className="flex gap-1">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="text-blue-400 hover:text-blue-500"
+                    onClick={() => handleEditClick(user)}
+                  >
+                    <Pencil className="h-5 w-5" />
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="text-red-400 hover:text-red-500"
+                    onClick={() => handleDeleteClick(user.ID!)}
+                  >
+                    <Trash2 className="h-5 w-5" />
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           ))}
@@ -118,6 +136,13 @@ export default function UsersPage() {
         onCancel={handleCancelDelete}
         title="Delete User"
         message="You want to delete this user?"
+      />
+
+      <EditUserDialog
+        open={editDialogOpen}
+        onOpenChange={setEditDialogOpen}
+        item={userToEdit}
+        onSuccess={getAllUsers}
       />
     </div>
   );

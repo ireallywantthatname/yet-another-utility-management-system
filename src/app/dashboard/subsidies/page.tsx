@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2, Pencil } from "lucide-react";
 import { toast } from "sonner";
 import api from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Subsidy } from "@/types";
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { EditSubsidyDialog } from "@/components/edit-dialogs";
 import { columns } from "./columns";
 import { DataTable } from "./data-table";
 
@@ -16,6 +17,8 @@ export default function SubsidiesPage() {
     const [subsidies, setSubsidies] = useState<Subsidy[]>([]);
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [itemToDelete, setItemToDelete] = useState<number | null>(null);
+    const [editDialogOpen, setEditDialogOpen] = useState(false);
+    const [itemToEdit, setItemToEdit] = useState<Subsidy | null>(null);
 
     const getAllSubsidies = () => {
         api
@@ -33,6 +36,11 @@ export default function SubsidiesPage() {
     const handleDeleteClick = (id: number) => {
         setItemToDelete(id);
         setConfirmOpen(true);
+    };
+
+    const handleEditClick = (item: Subsidy) => {
+        setItemToEdit(item);
+        setEditDialogOpen(true);
     };
 
     const handleConfirmDelete = () => {
@@ -74,7 +82,7 @@ export default function SubsidiesPage() {
             <div className="mt-8">
                 {/* desktop table */}
                 <div className="hidden md:block">
-                    <DataTable columns={columns} data={subsidies} onDelete={handleDeleteClick} />
+                    <DataTable columns={columns} data={subsidies} onDelete={handleDeleteClick} onEdit={handleEditClick} />
                 </div>
 
                 {/* mobile cards */}
@@ -89,14 +97,24 @@ export default function SubsidiesPage() {
                                         <span className="text-blue-500">{item.status}</span>
                                     </span>
                                 </div>
-                                <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    className="text-red-400 hover:text-red-500"
-                                    onClick={() => handleDeleteClick(item.ID!)}
-                                >
-                                    <Trash2 className="h-5 w-5" />
-                                </Button>
+                                <div className="flex gap-1">
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        className="text-blue-400 hover:text-blue-500"
+                                        onClick={() => handleEditClick(item)}
+                                    >
+                                        <Pencil className="h-5 w-5" />
+                                    </Button>
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        className="text-red-400 hover:text-red-500"
+                                        onClick={() => handleDeleteClick(item.ID!)}
+                                    >
+                                        <Trash2 className="h-5 w-5" />
+                                    </Button>
+                                </div>
                             </CardContent>
                         </Card>
                     ))}
@@ -109,6 +127,13 @@ export default function SubsidiesPage() {
                 onCancel={handleCancelDelete}
                 title="Delete Subsidy"
                 message="You want to delete this subsidy?"
+            />
+
+            <EditSubsidyDialog
+                open={editDialogOpen}
+                onOpenChange={setEditDialogOpen}
+                item={itemToEdit}
+                onSuccess={getAllSubsidies}
             />
         </div>
     );

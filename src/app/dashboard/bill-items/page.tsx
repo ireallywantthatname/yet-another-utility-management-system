@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { Plus, Trash2, Pencil } from "lucide-react";
 import { toast } from "sonner";
 import api from "@/lib/api";
@@ -10,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { BillItem } from "@/types";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { EditBillItemDialog } from "@/components/edit-dialogs";
+import { CreateBillItemDialog } from "@/components/create-dialogs";
 import { columns } from "./columns";
 import { DataTable } from "./data-table";
 
@@ -19,6 +19,7 @@ export default function BillItemsPage() {
     const [itemToDelete, setItemToDelete] = useState<number | null>(null);
     const [editDialogOpen, setEditDialogOpen] = useState(false);
     const [itemToEdit, setItemToEdit] = useState<BillItem | null>(null);
+    const [createDialogOpen, setCreateDialogOpen] = useState(false);
 
     const getAllBillItems = () => {
         api
@@ -71,12 +72,10 @@ export default function BillItemsPage() {
         <div className="w-full">
             <div className="flex items-center justify-between">
                 <h1 className="text-xl font-bold">Bill Item Management</h1>
-                <Link href="/dashboard/bill-items/add">
-                    <Button className="flex items-center gap-1">
-                        <Plus className="h-4 w-4" />
-                        Add Bill Item
-                    </Button>
-                </Link>
+                <Button className="flex items-center gap-1" onClick={() => setCreateDialogOpen(true)}>
+                    <Plus className="h-4 w-4" />
+                    Add Bill Item
+                </Button>
             </div>
 
             <div className="mt-8">
@@ -132,6 +131,12 @@ export default function BillItemsPage() {
                 open={editDialogOpen}
                 onOpenChange={setEditDialogOpen}
                 item={itemToEdit}
+                onSuccess={getAllBillItems}
+            />
+
+            <CreateBillItemDialog
+                open={createDialogOpen}
+                onOpenChange={setCreateDialogOpen}
                 onSuccess={getAllBillItems}
             />
         </div>

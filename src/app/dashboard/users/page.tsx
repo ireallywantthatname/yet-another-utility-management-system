@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Plus, Trash2, Pencil } from "lucide-react";
+import { Plus } from "lucide-react";
 import { toast } from "sonner";
 import api from "@/lib/api";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { User } from "@/types";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { EditUserDialog } from "@/components/edit-dialogs";
@@ -80,53 +78,7 @@ export default function UsersPage() {
       </div>
 
       <div className="mt-8">
-        {/* desktop table */}
-        <div className="hidden md:block">
-          <DataTable columns={columns} data={users} onDelete={handleDeleteClick} onEdit={handleEditClick} />
-        </div>
-
-        {/* mobile cards */}
-        <div className="flex flex-col gap-2 md:hidden">
-          {users.map((user) => (
-            <Card key={user.ID}>
-              <CardContent className="flex items-center justify-between p-5">
-                <div className="flex items-center gap-2">
-                  <Avatar className="h-10 w-10">
-                    <AvatarImage
-                      src={`https://avatar.iran.liara.run/username?username=${user.full_name}`}
-                    />
-                    <AvatarFallback>{user.full_name?.[0]}</AvatarFallback>
-                  </Avatar>
-                  <div className="text-sm">
-                    <h2 className="font-bold">{user.full_name}</h2>
-                    <span className="text-xs">
-                      {user.email}{" "}
-                      <span className="text-blue-500">{user.role}</span>
-                    </span>
-                  </div>
-                </div>
-                <div className="flex gap-1">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="text-blue-400 hover:text-blue-500"
-                    onClick={() => handleEditClick(user)}
-                  >
-                    <Pencil className="h-5 w-5" />
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="text-red-400 hover:text-red-500"
-                    onClick={() => handleDeleteClick(user.ID!)}
-                  >
-                    <Trash2 className="h-5 w-5" />
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        <DataTable columns={columns} data={users} onDelete={handleDeleteClick} onEdit={handleEditClick} />
       </div>
 
       <ConfirmDialog

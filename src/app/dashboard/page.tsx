@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Plus, Trash2, Pencil } from "lucide-react";
+import { Plus } from "lucide-react";
 import { toast } from "sonner";
 import api from "@/lib/api";
 import { ChartAreaInteractive } from "@/components/chart-area-interactive";
 import { SectionCards } from "@/components/section-cards";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Customer } from "@/types";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { EditCustomerDialog } from "@/components/edit-dialogs";
@@ -87,44 +86,7 @@ export default function Page() {
                   Add Customer
                 </Button>
               </div>
-              {/* desktop table */}
-              <div className="hidden md:block">
-                <DataTable columns={columns} data={customers} onDelete={handleDeleteClick} onEdit={handleEditClick} />
-              </div>
-              {/* mobile cards */}
-              <div className="flex flex-col gap-2 md:hidden">
-                {customers.map((item) => (
-                  <Card key={item.ID}>
-                    <CardContent className="flex items-center justify-between p-5">
-                      <div className="text-sm">
-                        <h2 className="font-bold">{item.name}</h2>
-                        <span className="text-xs">
-                          {item.email}{" "}
-                          <span className="text-blue-500">{item.customer_type}</span>
-                        </span>
-                      </div>
-                      <div className="flex gap-1">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="text-blue-400 hover:text-blue-500"
-                          onClick={() => handleEditClick(item)}
-                        >
-                          <Pencil className="h-5 w-5" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="text-red-400 hover:text-red-500"
-                          onClick={() => handleDeleteClick(item.ID!)}
-                        >
-                          <Trash2 className="h-5 w-5" />
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
+              <DataTable columns={columns} data={customers} onDelete={handleDeleteClick} onEdit={handleEditClick} />
             </div>
           </div>
         </div>

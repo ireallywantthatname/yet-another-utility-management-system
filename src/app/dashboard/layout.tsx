@@ -1,6 +1,5 @@
 import { cookies } from "next/headers";
 import { AppSidebar } from "@/components/app-sidebar";
-import { DashboardBottomNav } from "@/components/dashboard/dashboard-bottom-nav";
 import {
   SidebarProvider,
   SidebarTrigger,
@@ -26,7 +25,6 @@ export default async function DashboardLayout({
           <div className="font-semibold">Utility Management System</div>
         </header>
         <main className="flex-1 p-4 pb-25 md:pb-4">{children}</main>
-        <DashboardBottomNav />
       </SidebarInset>
     </SidebarProvider>
   );

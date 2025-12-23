@@ -23,7 +23,7 @@ export default function RootLayout({
       <body className={`${lato.className} antialiased select-none`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >

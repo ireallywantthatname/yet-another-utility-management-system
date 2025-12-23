@@ -21,6 +21,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
+import { FormDatePicker } from "@/components/ui/date-picker";
 import { Customer, UtilityType } from "@/types";
 
 interface CreateServiceConnectionDialogProps {
@@ -220,25 +221,24 @@ export function CreateServiceConnectionDialog({
                         <div className="grid grid-cols-2 gap-4">
                             <div className="grid gap-2">
                                 <Label htmlFor="start_date">Start Date</Label>
-                                <Input
+                                <FormDatePicker
                                     id="start_date"
-                                    type="date"
                                     value={formData.start_date}
-                                    onChange={(e) =>
-                                        setFormData({ ...formData, start_date: e.target.value })
+                                    onChange={(value) =>
+                                        setFormData({ ...formData, start_date: value })
                                     }
-                                    required
+                                    placeholder="Select start date"
                                 />
                             </div>
                             <div className="grid gap-2">
                                 <Label htmlFor="end_date">End Date</Label>
-                                <Input
+                                <FormDatePicker
                                     id="end_date"
-                                    type="date"
                                     value={formData.end_date}
-                                    onChange={(e) =>
-                                        setFormData({ ...formData, end_date: e.target.value })
+                                    onChange={(value) =>
+                                        setFormData({ ...formData, end_date: value })
                                     }
+                                    placeholder="Select end date"
                                 />
                             </div>
                         </div>

@@ -21,6 +21,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
+import { FormDatePicker } from "@/components/ui/date-picker";
 import { MeterReading, Meter, User } from "@/types";
 
 interface EditMeterReadingDialogProps {
@@ -134,13 +135,13 @@ export function EditMeterReadingDialog({
                         <div className="grid grid-cols-2 gap-4">
                             <div className="grid gap-2">
                                 <Label htmlFor="reading_date">Reading Date</Label>
-                                <Input
+                                <FormDatePicker
                                     id="reading_date"
-                                    type="date"
                                     value={formData.reading_date}
-                                    onChange={(e) =>
-                                        setFormData({ ...formData, reading_date: e.target.value })
+                                    onChange={(value) =>
+                                        setFormData({ ...formData, reading_date: value })
                                     }
+                                    placeholder="Select reading date"
                                 />
                             </div>
                             <div className="grid gap-2">

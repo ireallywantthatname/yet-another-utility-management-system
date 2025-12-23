@@ -21,6 +21,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
+import { FormDatePicker } from "@/components/ui/date-picker";
 import { ServiceConnection, User } from "@/types";
 
 interface CreateBillDialogProps {
@@ -186,26 +187,24 @@ export function CreateBillDialog({
                         <div className="grid grid-cols-2 gap-4">
                             <div className="grid gap-2">
                                 <Label htmlFor="billing_date">Billing Date</Label>
-                                <Input
+                                <FormDatePicker
                                     id="billing_date"
-                                    type="date"
                                     value={formData.billing_date}
-                                    onChange={(e) =>
-                                        setFormData({ ...formData, billing_date: e.target.value })
+                                    onChange={(value) =>
+                                        setFormData({ ...formData, billing_date: value })
                                     }
-                                    required
+                                    placeholder="Select billing date"
                                 />
                             </div>
                             <div className="grid gap-2">
                                 <Label htmlFor="due_date">Due Date</Label>
-                                <Input
+                                <FormDatePicker
                                     id="due_date"
-                                    type="date"
                                     value={formData.due_date}
-                                    onChange={(e) =>
-                                        setFormData({ ...formData, due_date: e.target.value })
+                                    onChange={(value) =>
+                                        setFormData({ ...formData, due_date: value })
                                     }
-                                    required
+                                    placeholder="Select due date"
                                 />
                             </div>
                         </div>

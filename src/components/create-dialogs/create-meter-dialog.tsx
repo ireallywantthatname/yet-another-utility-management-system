@@ -21,6 +21,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
+import { FormDatePicker } from "@/components/ui/date-picker";
 import { ServiceConnection } from "@/types";
 
 interface CreateMeterDialogProps {
@@ -138,14 +139,13 @@ export function CreateMeterDialog({
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="installation_date">Installation Date</Label>
-                            <Input
+                            <FormDatePicker
                                 id="installation_date"
-                                type="date"
                                 value={formData.installation_date}
-                                onChange={(e) =>
-                                    setFormData({ ...formData, installation_date: e.target.value })
+                                onChange={(value) =>
+                                    setFormData({ ...formData, installation_date: value })
                                 }
-                                required
+                                placeholder="Select installation date"
                             />
                         </div>
                         <div className="grid gap-2">

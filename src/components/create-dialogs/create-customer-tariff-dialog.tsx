@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import api from "@/lib/api";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
     Dialog,
@@ -21,6 +20,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
+import { FormDatePicker } from "@/components/ui/date-picker";
 import { ServiceConnection, TariffPlan, Subsidy } from "@/types";
 
 interface CreateCustomerTariffDialogProps {
@@ -155,26 +155,24 @@ export function CreateCustomerTariffDialog({
                         <div className="grid grid-cols-2 gap-4">
                             <div className="grid gap-2">
                                 <Label htmlFor="assigned_from">Assigned From</Label>
-                                <Input
+                                <FormDatePicker
                                     id="assigned_from"
-                                    type="date"
                                     value={formData.assigned_from}
-                                    onChange={(e) =>
-                                        setFormData({ ...formData, assigned_from: e.target.value })
+                                    onChange={(value) =>
+                                        setFormData({ ...formData, assigned_from: value })
                                     }
-                                    required
+                                    placeholder="Select start date"
                                 />
                             </div>
                             <div className="grid gap-2">
                                 <Label htmlFor="assigned_to">Assigned To</Label>
-                                <Input
+                                <FormDatePicker
                                     id="assigned_to"
-                                    type="date"
                                     value={formData.assigned_to}
-                                    onChange={(e) =>
-                                        setFormData({ ...formData, assigned_to: e.target.value })
+                                    onChange={(value) =>
+                                        setFormData({ ...formData, assigned_to: value })
                                     }
-                                    required
+                                    placeholder="Select end date"
                                 />
                             </div>
                         </div>

@@ -21,6 +21,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
+import { FormDatePicker } from "@/components/ui/date-picker";
 import { Subsidy, UtilityType } from "@/types";
 
 interface EditSubsidyDialogProps {
@@ -161,26 +162,24 @@ export function EditSubsidyDialog({
                         <div className="grid grid-cols-2 gap-4">
                             <div className="grid gap-2">
                                 <Label htmlFor="effective_from">Effective From</Label>
-                                <Input
+                                <FormDatePicker
                                     id="effective_from"
-                                    type="date"
                                     value={formData.effective_from}
-                                    onChange={(e) =>
-                                        setFormData({ ...formData, effective_from: e.target.value })
+                                    onChange={(value) =>
+                                        setFormData({ ...formData, effective_from: value })
                                     }
-                                    required
+                                    placeholder="Select start date"
                                 />
                             </div>
                             <div className="grid gap-2">
                                 <Label htmlFor="effective_to">Effective To</Label>
-                                <Input
+                                <FormDatePicker
                                     id="effective_to"
-                                    type="date"
                                     value={formData.effective_to}
-                                    onChange={(e) =>
-                                        setFormData({ ...formData, effective_to: e.target.value })
+                                    onChange={(value) =>
+                                        setFormData({ ...formData, effective_to: value })
                                     }
-                                    required
+                                    placeholder="Select end date"
                                 />
                             </div>
                         </div>

@@ -21,6 +21,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
+import { FormDatePicker } from "@/components/ui/date-picker";
 import { Bill, User } from "@/types";
 
 interface CreatePaymentDialogProps {
@@ -135,14 +136,13 @@ export function CreatePaymentDialog({
                         <div className="grid grid-cols-2 gap-4">
                             <div className="grid gap-2">
                                 <Label htmlFor="payment_date">Payment Date</Label>
-                                <Input
+                                <FormDatePicker
                                     id="payment_date"
-                                    type="date"
                                     value={formData.payment_date}
-                                    onChange={(e) =>
-                                        setFormData({ ...formData, payment_date: e.target.value })
+                                    onChange={(value) =>
+                                        setFormData({ ...formData, payment_date: value })
                                     }
-                                    required
+                                    placeholder="Select payment date"
                                 />
                             </div>
                             <div className="grid gap-2">

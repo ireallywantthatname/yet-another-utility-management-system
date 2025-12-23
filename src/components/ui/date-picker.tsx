@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { format } from "date-fns"
+import { format, parseISO } from "date-fns"
 import { Calendar as CalendarIcon } from "lucide-react"
 import type { DateRange } from "react-day-picker"
 
@@ -47,6 +47,59 @@ export function DatePicker({
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0">
                 <Calendar mode="single" selected={date} onSelect={onDateChange} />
+            </PopoverContent>
+        </Popover>
+    )
+}
+
+/**
+ * FormDatePicker - A date picker that works with ISO string values (YYYY-MM-DD)
+ * Ideal for use with form state that stores dates as strings
+ */
+export interface FormDatePickerProps {
+    value?: string
+    onChange?: (value: string) => void
+    placeholder?: string
+    className?: string
+    disabled?: boolean
+    id?: string
+}
+
+export function FormDatePicker({
+    value,
+    onChange,
+    placeholder = "Pick a date",
+    className,
+    disabled = false,
+    id,
+}: FormDatePickerProps) {
+    const date = value ? parseISO(value) : undefined
+
+    const handleDateChange = (newDate: Date | undefined) => {
+        if (onChange) {
+            onChange(newDate ? format(newDate, "yyyy-MM-dd") : "")
+        }
+    }
+
+    return (
+        <Popover>
+            <PopoverTrigger asChild>
+                <Button
+                    id={id}
+                    variant="outline"
+                    disabled={disabled}
+                    data-empty={!date}
+                    className={cn(
+                        "w-full justify-start text-left font-normal data-[empty=true]:text-muted-foreground",
+                        className
+                    )}
+                >
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {date ? format(date, "PPP") : <span>{placeholder}</span>}
+                </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0">
+                <Calendar mode="single" selected={date} onSelect={handleDateChange} />
             </PopoverContent>
         </Popover>
     )

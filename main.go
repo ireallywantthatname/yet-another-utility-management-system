@@ -122,7 +122,6 @@ func main() {
 			cashier.POST("/bill/generate", controllers.BillGenerate)
 			cashier.GET("/bill/unbilled-readings", controllers.GetUnbilledMeterReadings)
 
-			cashier.POST("/bill", controllers.BillCreate)
 			cashier.GET("/bill", controllers.BillIndex)
 			cashier.GET("/bill/:id", controllers.BillShow)
 			cashier.PUT("/bill/:id", controllers.BillUpdate)
@@ -151,6 +150,18 @@ func main() {
 			manager.GET("/payments", controllers.PaymentIndex)
 			manager.GET("/meter_readings", controllers.MeterReadingIndex)
 			manager.GET("/service_connections", controllers.ServiceConnectionIndex)
+		}
+
+		// ===== ANALYTICS ROUTES =====
+		// Dashboard analytics - accessible by all authenticated users
+		analytics := api.Group("/analytics")
+		{
+			analytics.GET("/dashboard", controllers.GetDashboardStats)
+			analytics.GET("/monthly-revenue", controllers.GetMonthlyRevenue)
+			analytics.GET("/consumption-by-type", controllers.GetConsumptionByType)
+			analytics.GET("/customers-by-type", controllers.GetCustomersByType)
+			analytics.GET("/recent-activity", controllers.GetRecentActivity)
+			analytics.GET("/daily-consumption", controllers.GetDailyConsumption)
 		}
 	}
 

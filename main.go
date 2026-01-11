@@ -5,6 +5,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/ireallywantthatname/utility/controllers"
 	"github.com/ireallywantthatname/utility/initializers"
+	"github.com/ireallywantthatname/utility/models"
 )
 
 func init() {
@@ -22,86 +23,136 @@ func main() {
 	config.AllowCredentials = true
 	r.Use(cors.New(config))
 
-	r.POST("/utility_type", controllers.UtilityTypeCreate)
-	r.GET("/utility_type", controllers.UtilityTypeIndex)
-	r.GET("/utility_type/:id", controllers.UtilityTypeShow)
-	r.PUT("/utility_type/:id", controllers.UtilityTypeUpdate)
-	r.DELETE("/utility_type/:id", controllers.UtilityTypeDelete)
-
-	r.POST("/user", controllers.UserCreate)
-	r.GET("/user", controllers.UserIndex)
-	r.GET("/user/:id", controllers.UserShow)
-	r.PUT("/user/:id", controllers.UserUpdate)
-	r.DELETE("/user/:id", controllers.UserDelete)
-
-	r.POST("/customer", controllers.CustomerCreate)
-	r.GET("/customer", controllers.CustomerIndex)
-	r.GET("/customer/:id", controllers.CustomerShow)
-	r.PUT("/customer/:id", controllers.CustomerUpdate)
-	r.DELETE("/customer/:id", controllers.CustomerDelete)
-
-	r.POST("/service_connection", controllers.ServiceConnectionCreate)
-	r.GET("/service_connection", controllers.ServiceConnectionIndex)
-	r.GET("/service_connection/:id", controllers.ServiceConnectionShow)
-	r.PUT("/service_connection/:id", controllers.ServiceConnectionUpdate)
-	r.DELETE("/service_connection/:id", controllers.ServiceConnectionDelete)
-
-	r.POST("/meter", controllers.MeterCreate)
-	r.GET("/meter", controllers.MeterIndex)
-	r.GET("/meter/:id", controllers.MeterShow)
-	r.PUT("/meter/:id", controllers.MeterUpdate)
-	r.DELETE("/meter/:id", controllers.MeterDelete)
-
-	r.POST("/tariff_plan", controllers.TariffPlanCreate)
-	r.GET("/tariff_plan", controllers.TariffPlanIndex)
-	r.GET("/tariff_plan/:id", controllers.TariffPlanShow)
-	r.PUT("/tariff_plan/:id", controllers.TariffPlanUpdate)
-	r.DELETE("/tariff_plan/:id", controllers.TariffPlanDelete)
-
-	r.POST("/tariff_slab", controllers.TariffSlabCreate)
-	r.GET("/tariff_slab", controllers.TariffSlabIndex)
-	r.GET("/tariff_slab/:id", controllers.TariffSlabShow)
-	r.PUT("/tariff_slab/:id", controllers.TariffSlabUpdate)
-	r.DELETE("/tariff_slab/:id", controllers.TariffSlabDelete)
-
-	r.POST("/subsidy", controllers.SubsidyCreate)
-	r.GET("/subsidy", controllers.SubsidyIndex)
-	r.GET("/subsidy/:id", controllers.SubsidyShow)
-	r.PUT("/subsidy/:id", controllers.SubsidyUpdate)
-	r.DELETE("/subsidy/:id", controllers.SubsidyDelete)
-
-	r.POST("/customer_tariff", controllers.CustomerTariffCreate)
-	r.GET("/customer_tariff", controllers.CustomerTariffIndex)
-	r.GET("/customer_tariff/:id", controllers.CustomerTariffShow)
-	r.PUT("/customer_tariff/:id", controllers.CustomerTariffUpdate)
-	r.DELETE("/customer_tariff/:id", controllers.CustomerTariffDelete)
-
-	r.POST("/meter_reading", controllers.MeterReadingCreate)
-	r.GET("/meter_reading", controllers.MeterReadingIndex)
-	r.GET("/meter_reading/:id", controllers.MeterReadingShow)
-	r.PUT("/meter_reading/:id", controllers.MeterReadingUpdate)
-	r.DELETE("/meter_reading/:id", controllers.MeterReadingDelete)
-
-	r.POST("/bill", controllers.BillCreate)
-	r.GET("/bill", controllers.BillIndex)
-	r.GET("/bill/:id", controllers.BillShow)
-	r.PUT("/bill/:id", controllers.BillUpdate)
-	r.DELETE("/bill/:id", controllers.BillDelete)
-
-	r.POST("/bill_item", controllers.BillItemCreate)
-	r.GET("/bill_item", controllers.BillItemIndex)
-	r.GET("/bill_item/:id", controllers.BillItemShow)
-	r.PUT("/bill_item/:id", controllers.BillItemUpdate)
-	r.DELETE("/bill_item/:id", controllers.BillItemDelete)
-
-	r.POST("/payment", controllers.PaymentCreate)
-	r.GET("/payment", controllers.PaymentIndex)
-	r.GET("/payment/:id", controllers.PaymentShow)
-	r.PUT("/payment/:id", controllers.PaymentUpdate)
-	r.DELETE("/payment/:id", controllers.PaymentDelete)
-
+	// Public auth routes
 	r.POST("/signin", controllers.SignIn)
-	r.POST("/validate", controllers.ValidateUser)
+
+	// Protected routes - require authentication
+	api := r.Group("/")
+	api.Use(controllers.AuthMiddleware())
+	{
+		// Auth routes
+		api.GET("auth/me", controllers.GetMe)
+
+		// ===== ADMIN ROUTES =====
+		// Customers - ADMIN only (entering and updating customer information)
+		admin := api.Group("/")
+		admin.Use(controllers.RoleMiddleware(models.ADMIN))
+		{
+			admin.POST("/customer", controllers.CustomerCreate)
+			admin.GET("/customer", controllers.CustomerIndex)
+			admin.GET("/customer/:id", controllers.CustomerShow)
+			admin.PUT("/customer/:id", controllers.CustomerUpdate)
+			admin.DELETE("/customer/:id", controllers.CustomerDelete)
+
+			// Service Connections - ADMIN only
+			admin.POST("/service_connection", controllers.ServiceConnectionCreate)
+			admin.GET("/service_connection", controllers.ServiceConnectionIndex)
+			admin.GET("/service_connection/:id", controllers.ServiceConnectionShow)
+			admin.PUT("/service_connection/:id", controllers.ServiceConnectionUpdate)
+			admin.DELETE("/service_connection/:id", controllers.ServiceConnectionDelete)
+
+			// Utility Types - ADMIN only
+			admin.POST("/utility_type", controllers.UtilityTypeCreate)
+			admin.GET("/utility_type", controllers.UtilityTypeIndex)
+			admin.GET("/utility_type/:id", controllers.UtilityTypeShow)
+			admin.PUT("/utility_type/:id", controllers.UtilityTypeUpdate)
+			admin.DELETE("/utility_type/:id", controllers.UtilityTypeDelete)
+
+			// Tariff Plans - ADMIN only
+			admin.POST("/tariff_plan", controllers.TariffPlanCreate)
+			admin.GET("/tariff_plan", controllers.TariffPlanIndex)
+			admin.GET("/tariff_plan/:id", controllers.TariffPlanShow)
+			admin.PUT("/tariff_plan/:id", controllers.TariffPlanUpdate)
+			admin.DELETE("/tariff_plan/:id", controllers.TariffPlanDelete)
+
+			// Tariff Slabs - ADMIN only
+			admin.POST("/tariff_slab", controllers.TariffSlabCreate)
+			admin.GET("/tariff_slab", controllers.TariffSlabIndex)
+			admin.GET("/tariff_slab/:id", controllers.TariffSlabShow)
+			admin.PUT("/tariff_slab/:id", controllers.TariffSlabUpdate)
+			admin.DELETE("/tariff_slab/:id", controllers.TariffSlabDelete)
+
+			// Subsidies - ADMIN only
+			admin.POST("/subsidy", controllers.SubsidyCreate)
+			admin.GET("/subsidy", controllers.SubsidyIndex)
+			admin.GET("/subsidy/:id", controllers.SubsidyShow)
+			admin.PUT("/subsidy/:id", controllers.SubsidyUpdate)
+			admin.DELETE("/subsidy/:id", controllers.SubsidyDelete)
+
+			// Customer Tariffs - ADMIN only
+			admin.POST("/customer_tariff", controllers.CustomerTariffCreate)
+			admin.GET("/customer_tariff", controllers.CustomerTariffIndex)
+			admin.GET("/customer_tariff/:id", controllers.CustomerTariffShow)
+			admin.PUT("/customer_tariff/:id", controllers.CustomerTariffUpdate)
+			admin.DELETE("/customer_tariff/:id", controllers.CustomerTariffDelete)
+
+			// Meters - ADMIN only (part of service connection setup)
+			admin.POST("/meter", controllers.MeterCreate)
+			admin.GET("/meter", controllers.MeterIndex)
+			admin.GET("/meter/:id", controllers.MeterShow)
+			admin.PUT("/meter/:id", controllers.MeterUpdate)
+			admin.DELETE("/meter/:id", controllers.MeterDelete)
+
+			// User Management - ADMIN only
+			admin.POST("/user", controllers.UserCreate)
+			admin.GET("/user", controllers.UserIndex)
+			admin.GET("/user/:id", controllers.UserShow)
+			admin.PUT("/user/:id", controllers.UserUpdate)
+			admin.DELETE("/user/:id", controllers.UserDelete)
+		}
+
+		// ===== READER ROUTES =====
+		// Meter Readings - READER only (entering monthly/periodic readings)
+		reader := api.Group("/")
+		reader.Use(controllers.RoleMiddleware(models.READER))
+		{
+			reader.POST("/meter_reading", controllers.MeterReadingCreate)
+			reader.GET("/meter_reading", controllers.MeterReadingIndex)
+			reader.GET("/meter_reading/:id", controllers.MeterReadingShow)
+			reader.PUT("/meter_reading/:id", controllers.MeterReadingUpdate)
+			reader.DELETE("/meter_reading/:id", controllers.MeterReadingDelete)
+		}
+
+		// ===== CASHIER ROUTES =====
+		// Bills and Payments - CASHIER only (issuing bills, recording payments)
+		cashier := api.Group("/")
+		cashier.Use(controllers.RoleMiddleware(models.CASHIER))
+		{
+			// Bill generation
+			cashier.POST("/bill/generate", controllers.BillGenerate)
+			cashier.GET("/bill/unbilled-readings", controllers.GetUnbilledMeterReadings)
+
+			cashier.POST("/bill", controllers.BillCreate)
+			cashier.GET("/bill", controllers.BillIndex)
+			cashier.GET("/bill/:id", controllers.BillShow)
+			cashier.PUT("/bill/:id", controllers.BillUpdate)
+			cashier.DELETE("/bill/:id", controllers.BillDelete)
+
+			cashier.POST("/bill_item", controllers.BillItemCreate)
+			cashier.GET("/bill_item", controllers.BillItemIndex)
+			cashier.GET("/bill_item/:id", controllers.BillItemShow)
+			cashier.PUT("/bill_item/:id", controllers.BillItemUpdate)
+			cashier.DELETE("/bill_item/:id", controllers.BillItemDelete)
+
+			cashier.POST("/payment", controllers.PaymentCreate)
+			cashier.GET("/payment", controllers.PaymentIndex)
+			cashier.GET("/payment/:id", controllers.PaymentShow)
+			cashier.PUT("/payment/:id", controllers.PaymentUpdate)
+			cashier.DELETE("/payment/:id", controllers.PaymentDelete)
+		}
+
+		// ===== MANAGER ROUTES =====
+		// Reports - MANAGER only (viewing all data for reports/analytics)
+		manager := api.Group("/reports")
+		manager.Use(controllers.RoleMiddleware(models.MANAGER))
+		{
+			manager.GET("/customers", controllers.CustomerIndex)
+			manager.GET("/bills", controllers.BillIndex)
+			manager.GET("/payments", controllers.PaymentIndex)
+			manager.GET("/meter_readings", controllers.MeterReadingIndex)
+			manager.GET("/service_connections", controllers.ServiceConnectionIndex)
+		}
+	}
 
 	r.Run()
 }

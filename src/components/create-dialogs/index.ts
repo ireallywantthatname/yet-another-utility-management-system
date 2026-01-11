@@ -11,3 +11,4 @@ export { CreateMeterReadingDialog } from "./create-meter-reading-dialog";
 export { CreateBillDialog } from "./create-bill-dialog";
 export { CreateBillItemDialog } from "./create-bill-item-dialog";
 export { CreatePaymentDialog } from "./create-payment-dialog";
+export { GenerateBillDialog } from "./generate-bill-dialog";

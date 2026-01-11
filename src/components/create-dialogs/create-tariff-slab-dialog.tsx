@@ -38,7 +38,7 @@ export function CreateTariffSlabDialog({
         range_start: 0,
         range_end: 0,
         rate_per_unit: 0,
-        currency: "USD",
+        currency: "LKR",
         tariff_plan_id: 0,
         utility_type_id: 0,
     });
@@ -75,7 +75,7 @@ export function CreateTariffSlabDialog({
             range_start: 0,
             range_end: 0,
             rate_per_unit: 0,
-            currency: "USD",
+            currency: "LKR",
             tariff_plan_id: 0,
             utility_type_id: 0,
         });

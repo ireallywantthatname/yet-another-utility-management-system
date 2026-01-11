@@ -40,7 +40,7 @@ func (p PaymentMethod) Value() (driver.Value, error) {
 type Payment struct {
 	gorm.Model
 	PaymentDate     time.Time     `gorm:"not null" json:"payment_date"`
-	Amount          uint16        `gorm:"not null" json:"amount"`
+	Amount          float64       `gorm:"not null" json:"amount"`
 	PaymentMethod   PaymentMethod `gorm:"not null" json:"payment_method"`
 	ReferenceNumber string        `gorm:"not null; unique" json:"reference_number"`
 	BillId          uint          `gorm:"not null" json:"bill_id"`

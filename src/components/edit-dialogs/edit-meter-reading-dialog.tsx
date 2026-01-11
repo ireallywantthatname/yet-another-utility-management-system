@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import api from "@/lib/api";
+import { useAuthStore } from "@/lib/auth-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -22,7 +23,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { FormDatePicker } from "@/components/ui/date-picker";
-import { MeterReading, Meter, User } from "@/types";
+import { MeterReading, Meter } from "@/types";
 
 interface EditMeterReadingDialogProps {
     open: boolean;
@@ -37,6 +38,7 @@ export function EditMeterReadingDialog({
     item,
     onSuccess,
 }: EditMeterReadingDialogProps) {
+    const { user } = useAuthStore();
     const [formData, setFormData] = useState({
         reading_date: "",
         current_reading: 0,
@@ -46,21 +48,15 @@ export function EditMeterReadingDialog({
         status: "ACTIVE" as "ACTIVE" | "INACTIVE" | "DISCONNECTED",
         remarks: "",
         meter_id: 0,
-        recorded_by: 0,
     });
     const [loading, setLoading] = useState(false);
     const [meters, setMeters] = useState<Meter[]>([]);
-    const [users, setUsers] = useState<User[]>([]);
 
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const [meterRes, userRes] = await Promise.all([
-                    api.get("/meter", { withCredentials: true }),
-                    api.get("/user", { withCredentials: true }),
-                ]);
+                const meterRes = await api.get("/meter", { withCredentials: true });
                 setMeters(meterRes.data);
-                setUsers(userRes.data);
             } catch (error) {
                 console.error("Failed to fetch data", error);
             }
@@ -79,7 +75,6 @@ export function EditMeterReadingDialog({
                 status: item.status || "ACTIVE",
                 remarks: item.remarks || "",
                 meter_id: item.meter_id || 0,
-                recorded_by: item.recorded_by || 0,
             });
         }
     }, [item]);
@@ -93,6 +88,7 @@ export function EditMeterReadingDialog({
             const submitData = {
                 ...formData,
                 reading_date: formData.reading_date ? `${formData.reading_date}T00:00:00Z` : "",
+                recorded_by: user?.id || 0,
             };
             await api.put(`/meter_reading/${item.ID}`, submitData, { withCredentials: true });
             toast.success("Meter reading updated successfully");
@@ -156,7 +152,7 @@ export function EditMeterReadingDialog({
                                     onChange={(e) =>
                                         setFormData({ ...formData, reading_period: e.target.value })
                                     }
-                                    placeholder="e.g., 2025-01"
+                                    placeholder="e.g., 2026-01"
                                     required
                                 />
                             </div>
@@ -201,23 +197,12 @@ export function EditMeterReadingDialog({
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="recorded_by">Recorded By</Label>
-                            <Select
-                                value={String(formData.recorded_by)}
-                                onValueChange={(value) =>
-                                    setFormData({ ...formData, recorded_by: Number(value) })
-                                }
-                            >
-                                <SelectTrigger className="w-full">
-                                    <SelectValue placeholder="Select user" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {users.map((u) => (
-                                        <SelectItem key={u.ID} value={String(u.ID)}>
-                                            {u.full_name}
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
+                            <Input
+                                id="recorded_by"
+                                value={user?.full_name || ""}
+                                disabled
+                                className="bg-muted"
+                            />
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="remarks">Remarks</Label>

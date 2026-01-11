@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import api from "@/lib/api";
+import { useAuthStore } from "@/lib/auth-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -22,7 +23,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { FormDatePicker } from "@/components/ui/date-picker";
-import { Meter, User } from "@/types";
+import { Meter } from "@/types";
 
 interface CreateMeterReadingDialogProps {
     open: boolean;
@@ -35,6 +36,7 @@ export function CreateMeterReadingDialog({
     onOpenChange,
     onSuccess,
 }: CreateMeterReadingDialogProps) {
+    const { user } = useAuthStore();
     const [formData, setFormData] = useState({
         reading_date: new Date().toISOString().split("T")[0],
         current_reading: 0,
@@ -44,16 +46,13 @@ export function CreateMeterReadingDialog({
         status: "ACTIVE" as "ACTIVE" | "INACTIVE" | "DISCONNECTED",
         remarks: "",
         meter_id: 0,
-        recorded_by: 0,
     });
     const [meters, setMeters] = useState<Meter[]>([]);
-    const [users, setUsers] = useState<User[]>([]);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     useEffect(() => {
         if (open) {
             api.get("/meter", { withCredentials: true }).then((res) => setMeters(res.data));
-            api.get("/user", { withCredentials: true }).then((res) => setUsers(res.data));
         }
     }, [open]);
 
@@ -70,6 +69,7 @@ export function CreateMeterReadingDialog({
             const submitData = {
                 ...formData,
                 reading_date: formData.reading_date ? `${formData.reading_date}T00:00:00Z` : "",
+                recorded_by: user?.id || 0,
             };
             await api.post("/meter_reading", submitData, { withCredentials: true });
             toast.success("Meter reading created successfully");
@@ -93,7 +93,6 @@ export function CreateMeterReadingDialog({
             status: "ACTIVE",
             remarks: "",
             meter_id: 0,
-            recorded_by: 0,
         });
     };
 
@@ -130,23 +129,12 @@ export function CreateMeterReadingDialog({
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="recorded_by">Recorded By</Label>
-                            <Select
-                                value={formData.recorded_by.toString()}
-                                onValueChange={(value) =>
-                                    setFormData({ ...formData, recorded_by: parseInt(value) })
-                                }
-                            >
-                                <SelectTrigger>
-                                    <SelectValue placeholder="Select user" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {users.map((user) => (
-                                        <SelectItem key={user.ID} value={user.ID!.toString()}>
-                                            {user.full_name}
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
+                            <Input
+                                id="recorded_by"
+                                value={user?.full_name || ""}
+                                disabled
+                                className="bg-muted"
+                            />
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             <div className="grid gap-2">

@@ -8,7 +8,7 @@ import (
 
 type MeterReading struct {
 	gorm.Model
-	ReadingDate     time.Time
+	ReadingDate     time.Time  `gorm:"not null" json:"reading_date"`
 	CurrentReading  uint16     `gorm:"not null" json:"current_reading"`
 	PreviousReading uint16     `gorm:"not null" json:"previous_reading"`
 	Consumption     uint16     `gorm:"not null" json:"consumption"`

@@ -46,8 +46,6 @@ func main() {
 
 			// Service Connections - ADMIN only
 			admin.POST("/service_connection", controllers.ServiceConnectionCreate)
-			admin.GET("/service_connection", controllers.ServiceConnectionIndex)
-			admin.GET("/service_connection/:id", controllers.ServiceConnectionShow)
 			admin.PUT("/service_connection/:id", controllers.ServiceConnectionUpdate)
 			admin.DELETE("/service_connection/:id", controllers.ServiceConnectionDelete)
 
@@ -86,10 +84,8 @@ func main() {
 			admin.PUT("/customer_tariff/:id", controllers.CustomerTariffUpdate)
 			admin.DELETE("/customer_tariff/:id", controllers.CustomerTariffDelete)
 
-			// Meters - ADMIN only (part of service connection setup)
+			// Meters - ADMIN can create, update, delete
 			admin.POST("/meter", controllers.MeterCreate)
-			admin.GET("/meter", controllers.MeterIndex)
-			admin.GET("/meter/:id", controllers.MeterShow)
 			admin.PUT("/meter/:id", controllers.MeterUpdate)
 			admin.DELETE("/meter/:id", controllers.MeterDelete)
 
@@ -163,6 +159,24 @@ func main() {
 			analytics.GET("/recent-activity", controllers.GetRecentActivity)
 			analytics.GET("/daily-consumption", controllers.GetDailyConsumption)
 		}
+
+		// ===== SHARED ROUTES =====
+		// Meters - read access for both ADMIN and READER
+		meterRead := api.Group("/")
+		meterRead.Use(controllers.RoleMiddleware(models.ADMIN, models.READER))
+		{
+			meterRead.GET("/meter", controllers.MeterIndex)
+			meterRead.GET("/meter/:id", controllers.MeterShow)
+		}
+
+		// Meters - read access for both ADMIN and CASHIER
+		service_connectionRead := api.Group("/")
+		service_connectionRead.Use(controllers.RoleMiddleware(models.ADMIN, models.CASHIER))
+		{
+			service_connectionRead.GET("/service_connection", controllers.ServiceConnectionIndex)
+			service_connectionRead.GET("/service_connection/:id", controllers.ServiceConnectionShow)
+		}
+
 	}
 
 	r.Run()

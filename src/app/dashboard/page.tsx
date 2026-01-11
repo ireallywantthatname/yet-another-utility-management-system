@@ -6,6 +6,9 @@ import { toast } from "sonner";
 import api from "@/lib/api";
 import { ChartAreaInteractive } from "@/components/chart-area-interactive";
 import { SectionCards } from "@/components/section-cards";
+import { RecentActivity } from "@/components/recent-activity";
+import { CustomersByTypeChart } from "@/components/customers-by-type-chart";
+import { MonthlyRevenueChart } from "@/components/monthly-revenue-chart";
 import { Button } from "@/components/ui/button";
 import { Customer } from "@/types";
 import { ConfirmDialog } from "@/components/confirm-dialog";
@@ -78,15 +81,28 @@ export default function Page() {
             <div className="px-4 lg:px-6">
               <ChartAreaInteractive />
             </div>
-            <div className="px-4 lg:px-6">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-xl font-bold">Customers</h2>
-                <Button className="flex items-center gap-1" onClick={() => setCreateDialogOpen(true)}>
-                  <Plus className="h-4 w-4" />
-                  Add Customer
-                </Button>
+            <div className="grid grid-cols-1 gap-4 px-4 lg:grid-cols-3 lg:px-6">
+              <div className="lg:col-span-2">
+                <MonthlyRevenueChart />
               </div>
-              <DataTable columns={columns} data={customers} onDelete={handleDeleteClick} onEdit={handleEditClick} />
+              <div className="lg:col-span-1">
+                <RecentActivity />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 gap-4 px-4 lg:grid-cols-3 lg:px-6">
+              <div className="lg:col-span-1">
+                <CustomersByTypeChart />
+              </div>
+              <div className="lg:col-span-2">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-xl font-bold">Recent Customers</h2>
+                  <Button className="flex items-center gap-1" onClick={() => setCreateDialogOpen(true)}>
+                    <Plus className="h-4 w-4" />
+                    Add Customer
+                  </Button>
+                </div>
+                <DataTable columns={columns} data={customers.slice(0, 5)} onDelete={handleDeleteClick} onEdit={handleEditClick} />
+              </div>
             </div>
           </div>
         </div>

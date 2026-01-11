@@ -67,7 +67,11 @@ export function CreateMeterReadingDialog({
         setIsSubmitting(true);
 
         try {
-            await api.post("/meter_reading", formData, { withCredentials: true });
+            const submitData = {
+                ...formData,
+                reading_date: formData.reading_date ? `${formData.reading_date}T00:00:00Z` : "",
+            };
+            await api.post("/meter_reading", submitData, { withCredentials: true });
             toast.success("Meter reading created successfully");
             onOpenChange(false);
             resetForm();

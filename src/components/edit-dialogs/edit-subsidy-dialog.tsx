@@ -81,7 +81,12 @@ export function EditSubsidyDialog({
 
         setLoading(true);
         try {
-            await api.put(`/subsidy/${item.ID}`, formData, { withCredentials: true });
+            const submitData = {
+                ...formData,
+                effective_from: formData.effective_from ? `${formData.effective_from}T00:00:00Z` : "",
+                effective_to: formData.effective_to ? `${formData.effective_to}T00:00:00Z` : "",
+            };
+            await api.put(`/subsidy/${item.ID}`, submitData, { withCredentials: true });
             toast.success("Subsidy updated successfully");
             onSuccess();
             onOpenChange(false);

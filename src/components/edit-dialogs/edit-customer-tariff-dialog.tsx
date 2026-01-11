@@ -84,7 +84,12 @@ export function EditCustomerTariffDialog({
 
         setLoading(true);
         try {
-            await api.put(`/customer_tariff/${item.ID}`, formData, { withCredentials: true });
+            const submitData = {
+                ...formData,
+                assigned_from: formData.assigned_from ? `${formData.assigned_from}T00:00:00Z` : "",
+                assigned_to: formData.assigned_to ? `${formData.assigned_to}T00:00:00Z` : "",
+            };
+            await api.put(`/customer_tariff/${item.ID}`, submitData, { withCredentials: true });
             toast.success("Customer tariff updated successfully");
             onSuccess();
             onOpenChange(false);

@@ -84,7 +84,11 @@ export function EditPaymentDialog({
 
         setLoading(true);
         try {
-            await api.put(`/payment/${item.ID}`, formData, { withCredentials: true });
+            const submitData = {
+                ...formData,
+                payment_date: formData.payment_date ? `${formData.payment_date}T00:00:00Z` : "",
+            };
+            await api.put(`/payment/${item.ID}`, submitData, { withCredentials: true });
             toast.success("Payment updated successfully");
             onSuccess();
             onOpenChange(false);

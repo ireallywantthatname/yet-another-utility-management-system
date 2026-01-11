@@ -63,7 +63,12 @@ export function CreateServiceConnectionDialog({
         setIsSubmitting(true);
 
         try {
-            await api.post("/service_connection", formData, { withCredentials: true });
+            const submitData = {
+                ...formData,
+                start_date: formData.start_date ? `${formData.start_date}T00:00:00Z` : "",
+                end_date: formData.end_date ? `${formData.end_date}T00:00:00Z` : "",
+            };
+            await api.post("/service_connection", submitData, { withCredentials: true });
             toast.success("Service connection created successfully");
             onOpenChange(false);
             resetForm();

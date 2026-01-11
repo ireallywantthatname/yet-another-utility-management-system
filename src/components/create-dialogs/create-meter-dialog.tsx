@@ -56,7 +56,11 @@ export function CreateMeterDialog({
         setIsSubmitting(true);
 
         try {
-            await api.post("/meter", formData, { withCredentials: true });
+            const submitData = {
+                ...formData,
+                installation_date: formData.installation_date ? `${formData.installation_date}T00:00:00Z` : "",
+            };
+            await api.post("/meter", submitData, { withCredentials: true });
             toast.success("Meter created successfully");
             onOpenChange(false);
             resetForm();

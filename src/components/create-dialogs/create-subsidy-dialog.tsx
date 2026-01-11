@@ -58,7 +58,12 @@ export function CreateSubsidyDialog({
         setIsSubmitting(true);
 
         try {
-            await api.post("/subsidy", formData, { withCredentials: true });
+            const submitData = {
+                ...formData,
+                effective_from: formData.effective_from ? `${formData.effective_from}T00:00:00Z` : "",
+                effective_to: formData.effective_to ? `${formData.effective_to}T00:00:00Z` : "",
+            };
+            await api.post("/subsidy", submitData, { withCredentials: true });
             toast.success("Subsidy created successfully");
             onOpenChange(false);
             resetForm();

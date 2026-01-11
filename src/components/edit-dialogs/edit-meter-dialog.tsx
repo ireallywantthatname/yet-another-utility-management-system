@@ -77,7 +77,11 @@ export function EditMeterDialog({
 
         setLoading(true);
         try {
-            await api.put(`/meter/${item.ID}`, formData, { withCredentials: true });
+            const submitData = {
+                ...formData,
+                installation_date: formData.installation_date ? `${formData.installation_date}T00:00:00Z` : "",
+            };
+            await api.put(`/meter/${item.ID}`, submitData, { withCredentials: true });
             toast.success("Meter updated successfully");
             onSuccess();
             onOpenChange(false);

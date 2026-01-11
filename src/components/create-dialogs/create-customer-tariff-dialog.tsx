@@ -59,7 +59,12 @@ export function CreateCustomerTariffDialog({
         setIsSubmitting(true);
 
         try {
-            await api.post("/customer_tariff", formData, { withCredentials: true });
+            const submitData = {
+                ...formData,
+                assigned_from: formData.assigned_from ? `${formData.assigned_from}T00:00:00Z` : "",
+                assigned_to: formData.assigned_to ? `${formData.assigned_to}T00:00:00Z` : "",
+            };
+            await api.post("/customer_tariff", submitData, { withCredentials: true });
             toast.success("Customer tariff created successfully");
             onOpenChange(false);
             resetForm();

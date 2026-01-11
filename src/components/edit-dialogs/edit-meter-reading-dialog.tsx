@@ -90,7 +90,11 @@ export function EditMeterReadingDialog({
 
         setLoading(true);
         try {
-            await api.put(`/meter_reading/${item.ID}`, formData, { withCredentials: true });
+            const submitData = {
+                ...formData,
+                reading_date: formData.reading_date ? `${formData.reading_date}T00:00:00Z` : "",
+            };
+            await api.put(`/meter_reading/${item.ID}`, submitData, { withCredentials: true });
             toast.success("Meter reading updated successfully");
             onSuccess();
             onOpenChange(false);

@@ -58,7 +58,12 @@ export function CreateTariffPlanDialog({
         setIsSubmitting(true);
 
         try {
-            await api.post("/tariff_plan", formData, { withCredentials: true });
+            const submitData = {
+                ...formData,
+                effective_from: formData.effective_from ? `${formData.effective_from}T00:00:00Z` : "",
+                effective_to: formData.effective_to ? `${formData.effective_to}T00:00:00Z` : "",
+            };
+            await api.post("/tariff_plan", submitData, { withCredentials: true });
             toast.success("Tariff plan created successfully");
             onOpenChange(false);
             resetForm();

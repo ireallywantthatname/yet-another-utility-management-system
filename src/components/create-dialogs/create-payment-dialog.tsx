@@ -59,7 +59,11 @@ export function CreatePaymentDialog({
         setIsSubmitting(true);
 
         try {
-            await api.post("/payment", formData, { withCredentials: true });
+            const submitData = {
+                ...formData,
+                payment_date: formData.payment_date ? `${formData.payment_date}T00:00:00Z` : "",
+            };
+            await api.post("/payment", submitData, { withCredentials: true });
             toast.success("Payment created successfully");
             onOpenChange(false);
             resetForm();

@@ -77,7 +77,12 @@ export function CreateBillDialog({
         setIsSubmitting(true);
 
         try {
-            await api.post("/bill", formData, { withCredentials: true });
+            const submitData = {
+                ...formData,
+                billing_date: formData.billing_date ? `${formData.billing_date}T00:00:00Z` : "",
+                due_date: formData.due_date ? `${formData.due_date}T00:00:00Z` : "",
+            };
+            await api.post("/bill", submitData, { withCredentials: true });
             toast.success("Bill created successfully");
             onOpenChange(false);
             resetForm();

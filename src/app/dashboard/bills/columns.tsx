@@ -76,7 +76,7 @@ export const columns: ColumnDef<Bill>[] = [
         header: "Total Amount",
         cell: ({ row }) => {
             const amount = row.getValue("total_amount") as number;
-            return <div>${amount?.toFixed(2)}</div>;
+            return <div>LKR {amount?.toFixed(2)}</div>;
         },
     },
     {

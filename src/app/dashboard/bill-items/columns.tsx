@@ -68,7 +68,7 @@ export const columns: ColumnDef<BillItem>[] = [
         header: "Rate/Unit",
         cell: ({ row }) => {
             const rate = row.getValue("rate_per_unit") as number;
-            return <div>${rate?.toFixed(2)}</div>;
+            return <div>LKR {rate?.toFixed(2)}</div>;
         },
     },
     {
@@ -76,7 +76,7 @@ export const columns: ColumnDef<BillItem>[] = [
         header: "Amount",
         cell: ({ row }) => {
             const amount = row.getValue("amount") as number;
-            return <div>${amount?.toFixed(2)}</div>;
+            return <div>LKR {amount?.toFixed(2)}</div>;
         },
     },
     {

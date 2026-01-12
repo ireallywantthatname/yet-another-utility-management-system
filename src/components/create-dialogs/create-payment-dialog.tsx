@@ -110,7 +110,7 @@ export function CreatePaymentDialog({
                                 <SelectContent>
                                     {bills.map((bill) => (
                                         <SelectItem key={bill.ID} value={bill.ID!.toString()}>
-                                            {bill.bill_number} - ${bill.outstanding_amount?.toFixed(2)} outstanding
+                                            {bill.bill_number} - LKR {bill.outstanding_amount?.toFixed(2)} outstanding
                                         </SelectItem>
                                     ))}
                                 </SelectContent>
@@ -125,8 +125,8 @@ export function CreatePaymentDialog({
                                 className="bg-muted"
                             />
                         </div>
-                        <div className="grid grid-cols-2 gap-4">
-                            <div className="grid gap-2">
+                        <div className="grid grid-cols-2 gap-4 w-full min-w-0">
+                            <div className="grid gap-2 min-w-0">
                                 <Label htmlFor="payment_date">Payment Date</Label>
                                 <FormDatePicker
                                     id="payment_date"
@@ -137,7 +137,7 @@ export function CreatePaymentDialog({
                                     placeholder="Select payment date"
                                 />
                             </div>
-                            <div className="grid gap-2">
+                            <div className="grid gap-2 min-w-0">
                                 <Label htmlFor="amount">Amount</Label>
                                 <Input
                                     id="amount"

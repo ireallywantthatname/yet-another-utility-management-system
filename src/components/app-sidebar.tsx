@@ -20,6 +20,7 @@ import {
     ChevronUp,
     User2,
     LogOut,
+    MessageSquareWarning,
 } from "lucide-react";
 
 import {
@@ -112,6 +113,12 @@ const adminItems: NavItem[] = [
         title: "Subsidies",
         url: "/dashboard/subsidies",
         icon: BadgePercent,
+        roles: ["ADMIN"],
+    },
+    {
+        title: "Complaints",
+        url: "/dashboard/complaints",
+        icon: MessageSquareWarning,
         roles: ["ADMIN"],
     },
     {

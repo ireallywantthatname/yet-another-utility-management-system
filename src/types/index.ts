@@ -202,3 +202,43 @@ export const PaymentSchema = z.object({
   recieved_by: z.number().min(1, "Received by is required."),
 });
 export type Payment = z.infer<typeof PaymentSchema>;
+
+// Complaint Enums
+export const ComplaintStatusEnum = z.enum([
+  "OPEN",
+  "IN_PROGRESS",
+  "RESOLVED",
+  "CLOSED",
+]);
+export const ComplaintPriorityEnum = z.enum([
+  "LOW",
+  "MEDIUM",
+  "HIGH",
+  "URGENT",
+]);
+export const ComplaintCategoryEnum = z.enum([
+  "BILLING",
+  "METER",
+  "SERVICE",
+  "OUTAGE",
+  "QUALITY",
+  "CONNECTION",
+  "OTHER",
+]);
+
+// Complaint Schema
+export const ComplaintSchema = z.object({
+  ...baseFields,
+  complaint_number: z.string().optional(),
+  subject: z.string().min(1, "Subject is required."),
+  description: z.string().min(1, "Description is required."),
+  category: ComplaintCategoryEnum,
+  priority: ComplaintPriorityEnum,
+  status: ComplaintStatusEnum.optional(),
+  resolution: z.string().optional(),
+  resolved_at: z.string().optional().nullable(),
+  customer_id: z.number().min(1, "Customer is required."),
+  service_connection_id: z.number().optional().nullable(),
+  assigned_to: z.number().optional().nullable(),
+});
+export type Complaint = z.infer<typeof ComplaintSchema>;

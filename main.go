@@ -95,6 +95,17 @@ func main() {
 			admin.GET("/user/:id", controllers.UserShow)
 			admin.PUT("/user/:id", controllers.UserUpdate)
 			admin.DELETE("/user/:id", controllers.UserDelete)
+
+			// Complaints - ADMIN only for management
+			admin.POST("/complaint", controllers.ComplaintCreate)
+			admin.GET("/complaint", controllers.ComplaintIndex)
+			admin.GET("/complaint/:id", controllers.ComplaintShow)
+			admin.PUT("/complaint/:id", controllers.ComplaintUpdate)
+			admin.DELETE("/complaint/:id", controllers.ComplaintDelete)
+			admin.GET("/complaint/customer/:customer_id", controllers.ComplaintsByCustomer)
+			admin.GET("/complaint/stats", controllers.ComplaintStats)
+			admin.POST("/complaint/:id/assign", controllers.AssignComplaint)
+			admin.POST("/complaint/:id/resolve", controllers.ResolveComplaint)
 		}
 
 		// ===== READER ROUTES =====

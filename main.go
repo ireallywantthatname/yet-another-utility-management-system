@@ -34,13 +34,11 @@ func main() {
 		api.GET("auth/me", controllers.GetMe)
 
 		// ===== ADMIN ROUTES =====
-		// Customers - ADMIN only (entering and updating customer information)
+		// Customers - ADMIN only (creating, updating, deleting customer information)
 		admin := api.Group("/")
 		admin.Use(controllers.RoleMiddleware(models.ADMIN))
 		{
 			admin.POST("/customer", controllers.CustomerCreate)
-			admin.GET("/customer", controllers.CustomerIndex)
-			admin.GET("/customer/:id", controllers.CustomerShow)
 			admin.PUT("/customer/:id", controllers.CustomerUpdate)
 			admin.DELETE("/customer/:id", controllers.CustomerDelete)
 
@@ -186,6 +184,14 @@ func main() {
 		{
 			service_connectionRead.GET("/service_connection", controllers.ServiceConnectionIndex)
 			service_connectionRead.GET("/service_connection/:id", controllers.ServiceConnectionShow)
+		}
+
+		// Customers - read access for all roles
+		customerRead := api.Group("/")
+		customerRead.Use(controllers.RoleMiddleware(models.ADMIN, models.READER, models.CASHIER, models.MANAGER))
+		{
+			customerRead.GET("/customer", controllers.CustomerIndex)
+			customerRead.GET("/customer/:id", controllers.CustomerShow)
 		}
 
 	}

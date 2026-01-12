@@ -87,15 +87,15 @@ export function CreatePaymentDialog({
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="sm:max-w-md">
+            <DialogContent className="sm:max-w-md overflow-hidden">
                 <DialogHeader>
                     <DialogTitle>Create Payment</DialogTitle>
                     <DialogDescription>
                         Record a new payment for a bill.
                     </DialogDescription>
                 </DialogHeader>
-                <form onSubmit={handleSubmit}>
-                    <div className="grid gap-4 py-4">
+                <form onSubmit={handleSubmit} className="w-full overflow-hidden">
+                    <div className="grid gap-4 py-4 w-full">
                         <div className="grid gap-2">
                             <Label htmlFor="bill_id">Bill</Label>
                             <Select

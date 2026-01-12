@@ -11,3 +11,4 @@ export { EditMeterReadingDialog } from "./edit-meter-reading-dialog";
 export { EditBillDialog } from "./edit-bill-dialog";
 export { EditBillItemDialog } from "./edit-bill-item-dialog";
 export { EditPaymentDialog } from "./edit-payment-dialog";
+export { EditComplaintDialog } from "./edit-complaint-dialog";

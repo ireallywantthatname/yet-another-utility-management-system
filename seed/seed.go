@@ -25,10 +25,10 @@ func main() {
 	seedTariffSlabs()
 	seedSubsidies()
 	seedCustomerTariffs()
-	seedMeterReadings()
-	seedBills()
-	seedBillItems()
-	seedPayments()
+	// seedMeterReadings()
+	// seedBills()
+	// seedBillItems()
+	// seedPayments()
 
 	fmt.Println("Database seeding completed successfully!")
 }

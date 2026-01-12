@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import api from "@/lib/api";
+import { useAuthStore } from "@/lib/auth-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -22,7 +23,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { FormDatePicker } from "@/components/ui/date-picker";
-import { Bill, User } from "@/types";
+import { Bill } from "@/types";
 
 interface CreatePaymentDialogProps {
     open: boolean;
@@ -35,22 +36,20 @@ export function CreatePaymentDialog({
     onOpenChange,
     onSuccess,
 }: CreatePaymentDialogProps) {
+    const { user } = useAuthStore();
     const [formData, setFormData] = useState({
         payment_date: new Date().toISOString().split("T")[0],
         amount: 0,
         payment_method: "CASH" as "CASH" | "CARD" | "ONLINE",
         reference_number: "",
         bill_id: 0,
-        recieved_by: 0,
     });
     const [bills, setBills] = useState<Bill[]>([]);
-    const [users, setUsers] = useState<User[]>([]);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     useEffect(() => {
         if (open) {
             api.get("/bill", { withCredentials: true }).then((res) => setBills(res.data));
-            api.get("/user", { withCredentials: true }).then((res) => setUsers(res.data));
         }
     }, [open]);
 
@@ -62,6 +61,7 @@ export function CreatePaymentDialog({
             const submitData = {
                 ...formData,
                 payment_date: formData.payment_date ? `${formData.payment_date}T00:00:00Z` : "",
+                recieved_by: user?.id || 0,
             };
             await api.post("/payment", submitData, { withCredentials: true });
             toast.success("Payment created successfully");
@@ -82,7 +82,6 @@ export function CreatePaymentDialog({
             payment_method: "CASH",
             reference_number: "",
             bill_id: 0,
-            recieved_by: 0,
         });
     };
 
@@ -119,23 +118,12 @@ export function CreatePaymentDialog({
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="recieved_by">Received By</Label>
-                            <Select
-                                value={formData.recieved_by.toString()}
-                                onValueChange={(value) =>
-                                    setFormData({ ...formData, recieved_by: parseInt(value) })
-                                }
-                            >
-                                <SelectTrigger>
-                                    <SelectValue placeholder="Select user" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {users.map((user) => (
-                                        <SelectItem key={user.ID} value={user.ID!.toString()}>
-                                            {user.full_name}
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
+                            <Input
+                                id="recieved_by"
+                                value={user?.full_name || ""}
+                                disabled
+                                className="bg-muted"
+                            />
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             <div className="grid gap-2">

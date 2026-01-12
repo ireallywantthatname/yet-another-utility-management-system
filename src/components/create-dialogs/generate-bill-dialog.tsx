@@ -184,7 +184,7 @@ export function GenerateBillDialog({
                             </CardContent>
                         </Card>
 
-                        {generatedBill.bill_items.length > 0 && (
+                        {generatedBill.bill_items && generatedBill.bill_items.length > 0 && (
                             <Card>
                                 <CardHeader className="pb-2">
                                     <CardTitle className="text-sm">Bill Items</CardTitle>

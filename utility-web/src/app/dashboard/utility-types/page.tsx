@@ -1,0 +1,106 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Plus } from "lucide-react";
+import { toast } from "sonner";
+import api from "@/lib/api";
+import { Button } from "@/components/ui/button";
+import { UtilityType } from "@/types";
+import { ConfirmDialog } from "@/components/confirm-dialog";
+import { EditUtilityTypeDialog } from "@/components/edit-dialogs";
+import { CreateUtilityTypeDialog } from "@/components/create-dialogs";
+import { columns } from "./columns";
+import { DataTable } from "./data-table";
+
+export default function UtilityTypesPage() {
+    const [utilityTypes, setUtilityTypes] = useState<UtilityType[]>([]);
+    const [confirmOpen, setConfirmOpen] = useState(false);
+    const [itemToDelete, setItemToDelete] = useState<number | null>(null);
+    const [editDialogOpen, setEditDialogOpen] = useState(false);
+    const [itemToEdit, setItemToEdit] = useState<UtilityType | null>(null);
+    const [createDialogOpen, setCreateDialogOpen] = useState(false);
+
+    const getAllUtilityTypes = () => {
+        api
+            .get("/utility_type", {
+                withCredentials: true,
+            })
+            .then((res) => {
+                setUtilityTypes(res.data);
+            })
+            .catch((err) => {
+                toast.error("Error fetching utility types");
+            });
+    };
+
+    const handleDeleteClick = (id: number) => {
+        setItemToDelete(id);
+        setConfirmOpen(true);
+    };
+
+    const handleEditClick = (item: UtilityType) => {
+        setItemToEdit(item);
+        setEditDialogOpen(true);
+    };
+
+    const handleConfirmDelete = () => {
+        if (itemToDelete) {
+            api
+                .delete(`/utility_type/${itemToDelete}`, { withCredentials: true })
+                .then(() => {
+                    setUtilityTypes(utilityTypes.filter((item) => item.ID !== itemToDelete));
+                })
+                .catch((err) => {
+                    toast.error("Error deleting utility type");
+                });
+        }
+        setConfirmOpen(false);
+        setItemToDelete(null);
+    };
+
+    const handleCancelDelete = () => {
+        setConfirmOpen(false);
+        setItemToDelete(null);
+    };
+
+    useEffect(() => {
+        getAllUtilityTypes();
+    }, []);
+
+    return (
+        <div className="w-full">
+            <div className="flex items-center justify-between">
+                <h1 className="text-xl font-bold">Utility Type Management</h1>
+                <Button className="flex items-center gap-1" onClick={() => setCreateDialogOpen(true)}>
+                    <Plus className="h-4 w-4" />
+                    Add Utility Type
+                </Button>
+            </div>
+
+            <div className="mt-8">
+                <DataTable columns={columns} data={utilityTypes} onDelete={handleDeleteClick} onEdit={handleEditClick} />
+            </div>
+
+            <ConfirmDialog
+                open={confirmOpen}
+                onConfirm={handleConfirmDelete}
+                onCancel={handleCancelDelete}
+                title="Delete Utility Type"
+                message="You want to delete this utility type?"
+            />
+
+            <EditUtilityTypeDialog
+                open={editDialogOpen}
+                onOpenChange={setEditDialogOpen}
+                item={itemToEdit}
+                onSuccess={getAllUtilityTypes}
+            />
+
+            <CreateUtilityTypeDialog
+                open={createDialogOpen}
+                onOpenChange={setCreateDialogOpen}
+                onSuccess={getAllUtilityTypes}
+            />
+        </div>
+    );
+}
